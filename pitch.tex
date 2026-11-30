@@ -1,0 +1,253 @@
+% =====================================================================
+%  Quanthaton Pitch — Open Quantum Institute (OQI)
+%  Beamer version of "Pitch Slides Template - Quanthaton"
+%  Compile: latexmk -pdf pitch.tex   (pdfLaTeX, works on Overleaf too)
+% =====================================================================
+\documentclass[aspectratio=169,9pt,t]{beamer}
+
+% ---------- Fonts: slab serif titles (Roboto Slab), Helvetica body ----
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[slab]{roboto}          % \rmfamily -> Roboto Slab
+\usepackage[scaled=0.95]{helvet}   % \sffamily -> Helvetica (Arial-like)
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\graphicspath{{figures/}}
+
+% ---------- Look & feel ----------------------------------------------
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=black}
+\setbeamercolor{frametitle}{fg=black}
+\setbeamercolor{title}{fg=black}
+\definecolor{oqiblue}{HTML}{1A4F9C}
+\definecolor{oqiteal}{HTML}{12A89D}
+\setbeamercolor{structure}{fg=black}
+
+\setbeamerfont{frametitle}{family=\rmfamily,series=\bfseries,size=\fontsize{24}{28}\selectfont}
+\setbeamerfont{framesubtitle}{family=\rmfamily,series=\bfseries,size=\small}
+\setbeamerfont{title}{family=\rmfamily,series=\bfseries,size=\fontsize{26}{30}\selectfont}
+
+% Bullets: solid black dots, like the original
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\scriptsize$\bullet$}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.15ex}{\tiny$\circ$}}
+\setlength{\leftmargini}{1.4em}
+
+% OQI logo in the top-right corner of every slide
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east,inner sep=0pt] at
+      ([xshift=-0.35cm,yshift=-0.25cm]current page.north east)
+      {\includegraphics[height=0.95cm]{oqi-logo}};
+  \end{tikzpicture}}
+
+\makeatletter
+% Frame title: big slab serif, left-aligned, below the logo
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.55cm}%
+  {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par}%
+  \ifx\insertframesubtitle\@empty\else
+    \vspace{0.05cm}{\usebeamerfont{framesubtitle}\insertframesubtitle\par}%
+  \fi
+  \vspace{0.15cm}}
+\makeatother
+
+\setbeamersize{text margin left=0.75cm,text margin right=0.75cm}
+
+% Section heading inside a slide (e.g. "Direct comparison (small instance):")
+\newcommand{\slabhead}[1]{\par\smallskip{\rmfamily\bfseries #1}\par\smallskip}
+
+% =====================================================================
+\title{Pitch title\\goes here}
+
+\begin{document}
+
+% ---------------------------------------------------------------------
+% 1. Title
+% ---------------------------------------------------------------------
+\begin{frame}[plain,c]
+  \vfill
+  \centering
+  {\usebeamerfont{title}\inserttitle\par}
+  \vfill
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 2. The problem
+% ---------------------------------------------------------------------
+\begin{frame}{The problem}
+  \begin{itemize}
+    \item Big picture
+    \item Specific SDG sub-target with a specific measurable success metric
+    \item Who is affected and what the real-world consequence of the problem is
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 3. The solution
+% ---------------------------------------------------------------------
+\begin{frame}{The solution}
+  \framesubtitle{Explain your project very simply in one slide}
+  \begin{itemize}
+    \item Connect it to the problem
+    \item Name of the solution
+    \item Explain concisely and in simple terms what the solution aims to achieve
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 4. Classical baseline
+% ---------------------------------------------------------------------
+\begin{frame}{Classical Baseline}
+  \begin{itemize}
+    \item Citation of the published, peer-reviewed paper the baseline is drawn from
+    \item Whether the baseline is \textbf{reproduced} (the team ran it themselves)
+          or \textbf{reported} (numbers taken directly from the paper, clearly labelled)
+    \item The exact metric and value from that baseline
+    \item The datasets used
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 5. Quantum approach justification
+% ---------------------------------------------------------------------
+\begin{frame}{Quantum Approach Justification}
+  \begin{itemize}
+    \item The specific quantum algorithm chosen and a short justification for why it
+          matches the structure of the problem (why quantum methods are being considered)
+    \item Why classical methods break down on this problem class (the bottleneck)
+    \item Simulator or hardware used (e.g.\ IBM Aer and version)
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 6. Results and analysis
+% ---------------------------------------------------------------------
+\begin{frame}{Results and analysis}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item Results and benchmark
+        \item Comparison between classical and quantum
+      \end{itemize}
+
+      \slabhead{Direct comparison (small instance):}
+      \begin{itemize}
+        \item A table or alternative layout showing: metric $|$ classical baseline
+              result $|$ quantum result $|$ difference
+        \item Clearly label whether this is a small test instance used for validation
+      \end{itemize}
+
+      \slabhead{Scaling analysis:}
+      \begin{itemize}
+        \item A chart or table extrapolating resource requirements
+              (qubits, runtime, etc.) to larger instance sizes
+        \item State at what size the quantum method could become
+              competitive / advantageous over the classical baseline
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \footnotesize
+      \textit{Small test instance (validation)}\\[0.2em]
+      \begin{tabularx}{\linewidth}{@{}Xccc@{}}
+        \toprule
+        Metric & Classical & Quantum & $\Delta$ \\
+        \midrule
+        --- & --- & --- & --- \\
+        --- & --- & --- & --- \\
+        \bottomrule
+      \end{tabularx}
+
+      \vspace{0.6em}
+      % Replace with your scaling data / \includegraphics{figures/scaling}
+      \begin{tikzpicture}
+        \begin{axis}[
+            width=\linewidth, height=3.6cm,
+            xlabel={Instance size}, ylabel={Resource},
+            tick label style={font=\tiny}, label style={font=\scriptsize},
+            legend style={font=\tiny,draw=none,at={(0.02,0.98)},anchor=north west},
+            axis lines=left, grid=none]
+          \addplot[oqiblue,thick,mark=*,mark size=1pt] coordinates {(1,1) (2,2) (3,4) (4,8) (5,16)};
+          \addplot[oqiteal,thick,mark=square*,mark size=1pt] coordinates {(1,3) (2,5) (3,7) (4,9) (5,11)};
+          \legend{Classical, Quantum}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 7. SDG impact
+% ---------------------------------------------------------------------
+\begin{frame}{SDG Impact}
+  \begin{itemize}
+    \item Primary SDG chain: computational result $\rightarrow$ operational effect
+          $\rightarrow$ SDG target outcome\\
+          (e.g.\ better binding energy estimates $\rightarrow$ more selective membranes
+          $\rightarrow$ lower desalination energy cost $\rightarrow$ SDG 6.1 access to clean water)
+    \bigskip
+    \item Effects (positive or negative) on other SDGs: name and explain the targets
+          and the effects this project has on them.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 8. Next steps
+% ---------------------------------------------------------------------
+\begin{frame}{Next steps}
+  \begin{itemize}
+    \item With more time, how would you improve your solution?
+    \item Mention any last argument that would differentiate you from the other teams
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 9. AI disclaimer
+% ---------------------------------------------------------------------
+\begin{frame}{AI Disclaimer}
+  \begin{itemize}
+    \item Which AI tools did you use?
+    \item How did AI help your team?
+    \item What tasks were supported by AI? (Ideation, research, coding, design,
+          testing, content creation, etc.)
+    \item What human expertise or decisions were critical to the final outcome?
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 10. Team
+% ---------------------------------------------------------------------
+\begin{frame}[plain,c]
+  \vfill
+  \begin{columns}[t,onlytextwidth]
+    \begin{column}{0.32\textwidth}\centering
+      % \includegraphics[width=0.8\linewidth]{figures/team-logo}
+      {\usebeamerfont{title}Team\\Logo\par}
+    \end{column}
+    \begin{column}{0.32\textwidth}\centering
+      {\usebeamerfont{title}Team\\Name\par}
+    \end{column}
+    \begin{column}{0.32\textwidth}\centering
+      % \includegraphics[width=0.9\linewidth]{figures/team-photo}
+      {\usebeamerfont{title}Team\\Photo\par}
+    \end{column}
+  \end{columns}
+  \vspace{0.8cm}
+  \begin{center}
+    \rmfamily\small
+    List all students and mentors\\
+    Student, University, Level, Country, Email\\[0.6em]
+    Mentor, Company, Title, Country, Email
+  \end{center}
+  \vfill
+\end{frame}
+
+\end{document}
