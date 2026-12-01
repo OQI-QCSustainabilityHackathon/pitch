@@ -1,5 +1,6 @@
 -- Reads team.json and typesets the team information for pitch.tex.
 -- Used by LuaLaTeX via \directlua{team = require("team")}.
+-- Another deck can reuse it: set TEAM_JSON = "<path>/team.json", then dofile("<path>/team.lua").
 
 require("lualibs")  -- provides utilities.json (ships with TeX Live)
 
@@ -40,18 +41,19 @@ local function join(a, b)
   return a .. b
 end
 
-M.data = load("team.json")
+M.data = load(TEAM_JSON or "team.json")
 
 function M.name()      tex.sprint(esc(M.data.team.name)) end
 function M.challenge() tex.sprint(esc(M.data.team.challenge)) end
 
 -- Grid of \member entries: students first, then mentors; 4 per row.
 local COLS  = { 0.55, 4.40, 8.25, 12.10 }   -- x (cm) of each column
-local TOP   = 1.95                           -- y (cm) of the first row
-local STEP  = 3.00                           -- vertical distance between rows (cm)
+local TOP   = 1.95                           -- default y (cm) of the first row
+local STEP  = 3.00                           -- default vertical distance between rows (cm)
 local MAX   = 8                              -- 2 rows fit between header and footer
 
-function M.members()
+function M.members(top, step)
+  top, step = top or TOP, step or STEP
   local people = {}
   for _, s in ipairs(M.data.students) do
     people[#people + 1] = { s.name, s.photo, s.university, join(s.level, s.country), s.email }
@@ -66,7 +68,7 @@ function M.members()
   for i, p in ipairs(people) do
     if i > MAX then break end
     local x = COLS[(i - 1) % #COLS + 1]
-    local y = TOP + math.floor((i - 1) / #COLS) * STEP
+    local y = top + math.floor((i - 1) / #COLS) * step
     tex.sprint(string.format("\\member{%.2f}{%.2f}{%s}{%s}{%s}{%s}{%s}",
       x, y, esc(p[2] or ""), esc(p[1]), esc(p[3]), p[4], esc(p[5])))
   end
