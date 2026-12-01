@@ -1,0 +1,74 @@
+{
+  "team": {
+    "name": "Team name",
+    "challenge": "Challenge"
+  },
+  "students": [
+    {
+      "name": "Nara Moraes",
+      "photo": "nara-moraes",
+      "university": "University",
+      "level": "Master student",
+      "country": "Brazil",
+      "email": "nara.moraes@usp.br"
+    },
+    {
+      "name": "Ernesto Lana",
+      "photo": "ernesto-lana",
+      "university": "University",
+      "level": "Level",
+      "country": "Country",
+      "email": "email@domain"
+    },
+    {
+      "name": "Andre Obregon",
+      "photo": "andre-obregon",
+      "university": "University",
+      "level": "Level",
+      "country": "Country",
+      "email": "email@domain"
+    },
+    {
+      "name": "Cassiana Lucas",
+      "photo": "cassiana-lucas",
+      "university": "University",
+      "level": "Level",
+      "country": "Country",
+      "email": "email@domain"
+    },
+    {
+      "name": "Luciana Dias",
+      "photo": "luciana-dias",
+      "university": "University",
+      "level": "Level",
+      "country": "Country",
+      "email": "email@domain"
+    },
+    {
+      "name": "Ronaldo Navarro",
+      "photo": "ronaldo-navarro",
+      "university": "University",
+      "level": "Level",
+      "country": "Country",
+      "email": "email@domain"
+    },
+    {
+      "name": "Abel",
+      "photo": "abel",
+      "university": "University",
+      "level": "Level",
+      "country": "Country",
+      "email": "email@domain"
+    }
+  ],
+  "mentors": [
+    {
+      "name": "Mentor name",
+      "photo": "mentor",
+      "company": "Company",
+      "title": "Title",
+      "country": "Country",
+      "email": "email@domain"
+    }
+  ]
+}

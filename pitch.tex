@@ -1,84 +1,185 @@
 % =====================================================================
-%  Quanthaton Pitch — Open Quantum Institute (OQI)
-%  Beamer version of "Pitch Slides Template - Quanthaton"
-%  Compile: latexmk -pdf pitch.tex   (pdfLaTeX, works on Overleaf too)
+%  Quanthaton Pitch — Quantum Computing and Sustainability
+%  Hackathon & Workshop · CBPF, Rio de Janeiro · 30 Nov–2 Dec 2026
+%
+%  Visual identity taken from "Brazil-Hackathon&Workshop-masterslidedeck":
+%   - blue -> orange gradient background (cover / team slides)
+%   - gradient header band with the round workshop logo
+%   - white footer with CBPF · Venturus · CERN | OQI
+%   - fonts: Play (cover title), Aleo (subtitle), Arial (titles & body)
+%
+%  Compile with LuaLaTeX:  latexmk -lualatex pitch.tex
+%  Team data (names, universities, photos...) comes from team.json via team.lua
+%  (fonts/ holds Play and Aleo, both SIL Open Font License)
 % =====================================================================
 \documentclass[aspectratio=169,9pt,t]{beamer}
 
-% ---------- Fonts: slab serif titles (Roboto Slab), Helvetica body ----
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[slab]{roboto}          % \rmfamily -> Roboto Slab
-\usepackage[scaled=0.95]{helvet}   % \sffamily -> Helvetica (Arial-like)
+% ---------- Fonts ------------------------------------------------------
+\usepackage{fontspec}
+% Team data: team.json -> team.lua (requires LuaLaTeX)
+\directlua{team = require("team")}
+\newcommand{\teamname}{\directlua{team.name()}}
+\newcommand{\teamchallenge}{\directlua{team.challenge()}}
+\IfFontExistsTF{Arial}
+  {\setsansfont{Arial}}
+  {\setsansfont{Arimo}[Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,
+                       ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]}
+\newfontfamily\playfont{Play}[Path=fonts/,Extension=.ttf,
+                              UprightFont=*-Regular,BoldFont=*-Bold]
+\newfontfamily\aleofont{Aleo}[Path=fonts/,Extension=.ttf,
+                              UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic]
 \renewcommand{\familydefault}{\sfdefault}
 
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{colortbl}
 \usepackage{tikz}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-
 \graphicspath{{figures/}}
 
-% ---------- Look & feel ----------------------------------------------
-\usetheme{default}
-\setbeamertemplate{navigation symbols}{}
+% ---------- Colours (sampled from the master deck) ---------------------
+\definecolor{qcsNavy}{HTML}{153158}    % body text
+\definecolor{qcsBlue}{HTML}{2458A3}    % accents, bullets, links
+\definecolor{qcsPurple}{HTML}{5D158E}  % section headings
+\definecolor{qcsRed}{HTML}{8C1A11}     % highlights
+\definecolor{qcsOrange}{HTML}{C27A2C}  % warm end of the gradient
+\definecolor{qcsDeep}{HTML}{0A236C}    % deep blue of the gradient
+
 \setbeamercolor{background canvas}{bg=white}
-\setbeamercolor{normal text}{fg=black}
-\setbeamercolor{frametitle}{fg=black}
-\setbeamercolor{title}{fg=black}
-\definecolor{oqiblue}{HTML}{1A4F9C}
-\definecolor{oqiteal}{HTML}{12A89D}
-\setbeamercolor{structure}{fg=black}
+\setbeamercolor{normal text}{fg=qcsNavy}
+\setbeamercolor{structure}{fg=qcsBlue}
+\setbeamercolor{alerted text}{fg=qcsRed}
+\hypersetup{colorlinks=true,urlcolor=qcsBlue,linkcolor=qcsBlue}
 
-\setbeamerfont{frametitle}{family=\rmfamily,series=\bfseries,size=\fontsize{24}{28}\selectfont}
-\setbeamerfont{framesubtitle}{family=\rmfamily,series=\bfseries,size=\small}
-\setbeamerfont{title}{family=\rmfamily,series=\bfseries,size=\fontsize{26}{30}\selectfont}
-
-% Bullets: solid black dots, like the original
-\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\scriptsize$\bullet$}}
-\setbeamertemplate{itemize subitem}{\raisebox{0.15ex}{\tiny$\circ$}}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{qcsBlue}\raisebox{0.15ex}{\scriptsize$\bullet$}}
+\setbeamertemplate{itemize subitem}{\color{qcsBlue}\raisebox{0.15ex}{\tiny$\circ$}}
 \setlength{\leftmargini}{1.4em}
 
-% OQI logo in the top-right corner of every slide
-\setbeamertemplate{background}{%
+% ---------- Geometry (16 cm x 9 cm, proportions from the master) -------
+\newlength{\bandheight}  \setlength{\bandheight}{1.35cm}  % header band
+\newlength{\footertop}   \setlength{\footertop}{7.96cm}   % line above footer
+\setbeamersize{text margin left=0.85cm,text margin right=0.85cm}
+
+% Sponsor footer: CBPF · Venturus · CERN | OQI  (y measured from page top)
+\newcommand{\sponsorfooter}{%
+  \node[anchor=west,inner sep=0pt] at ([xshift=1.40cm,yshift=-8.47cm]current page.north west)
+    {\includegraphics[height=0.52cm]{logo-cbpf}};
+  \node[inner sep=0pt] at ([xshift=7.62cm,yshift=-8.52cm]current page.north west)
+    {\includegraphics[height=0.80cm]{logo-venturus}};
+  \node[anchor=west,inner sep=0pt] at ([xshift=11.83cm,yshift=-8.51cm]current page.north west)
+    {\includegraphics[height=0.78cm]{logo-cern-oqi}};}
+
+% Content slides: gradient header band + round logo + footer line + sponsors
+\newcommand{\contentbackground}{%
   \begin{tikzpicture}[remember picture,overlay]
-    \node[anchor=north east,inner sep=0pt] at
-      ([xshift=-0.35cm,yshift=-0.25cm]current page.north east)
-      {\includegraphics[height=0.95cm]{oqi-logo}};
+    \node[anchor=north west,inner sep=0pt] at (current page.north west)
+      {\includegraphics[width=\paperwidth,height=\bandheight]{band}};
+    \node[anchor=north west,inner sep=0pt] at ([yshift=-\footertop]current page.north west)
+      {\includegraphics[width=\paperwidth,height=0.08cm]{band}};
+    \node[anchor=north,inner sep=0pt] at ([xshift=15.06cm,yshift=-0.07cm]current page.north west)
+      {\includegraphics[width=1.21cm]{logo-workshop}};
+    \sponsorfooter
   \end{tikzpicture}}
 
-\makeatletter
-% Frame title: big slab serif, left-aligned, below the logo
+% Cover / team slides: full gradient + white footer panel + sponsors
+\newcommand{\gradientbackground}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north west,inner sep=0pt] at (current page.north west)
+      {\includegraphics[width=\paperwidth,height=\paperheight]{bg-title}};
+    \fill[white] ([yshift=-7.80cm]current page.north west) rectangle (current page.south east);
+    \sponsorfooter
+  \end{tikzpicture}}
+
+\setbeamertemplate{background}{\contentbackground}
+
+% Keep text clear of the header band and the footer
+\setbeamertemplate{headline}{\rule{0pt}{\bandheight}}
+\setbeamertemplate{footline}{\rule{0pt}{1.12cm}}
+
+% Frame title: white Arial Bold inside the header band
 \setbeamertemplate{frametitle}{%
-  \vspace*{0.55cm}%
-  {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par}%
-  \ifx\insertframesubtitle\@empty\else
-    \vspace{0.05cm}{\usebeamerfont{framesubtitle}\insertframesubtitle\par}%
-  \fi
-  \vspace{0.15cm}}
-\makeatother
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=west,inner sep=0pt,text=white,font=\fontsize{16}{18}\selectfont\bfseries]
+      at ([xshift=0.55cm,yshift=-0.5\bandheight]current page.north west)
+      {\insertframetitle};
+  \end{tikzpicture}%
+  \vspace*{-0.2cm}%
+  \ifx\insertframesubtitle\empty\else
+    {\color{qcsPurple}\bfseries\large\insertframesubtitle\par}\vspace{0.2cm}%
+  \fi}
 
-\setbeamersize{text margin left=0.75cm,text margin right=0.75cm}
+% ---------- Team members (layout of the master's "Our six judges") -----
+% Photo: put figures/team/<id>.jpg (or .png), portrait ~3:4.
+% If the file is missing, a grey placeholder silhouette is drawn instead.
+\newlength{\photow}  \setlength{\photow}{1.25cm}
+\newlength{\photoh}  \setlength{\photoh}{1.62cm}
+% draws the photo (or placeholder) with its top-left corner at the current origin
+\newcommand{\memberphoto}[1]{%
+  \IfFileExists{figures/team/#1.jpg}
+    {\node[anchor=north west,inner sep=0pt] at (0,0)
+       {\includegraphics[width=\photow,height=\photoh]{team/#1.jpg}};}
+    {\IfFileExists{figures/team/#1.png}
+      {\node[anchor=north west,inner sep=0pt] at (0,0)
+         {\includegraphics[width=\photow,height=\photoh]{team/#1.png}};}
+      {\begin{scope}
+         \clip (0,0) rectangle (\photow,-\photoh);
+         \fill[qcsNavy!10] (0,0) rectangle (\photow,-\photoh);
+         \fill[qcsNavy!30] (0.5\photow,-0.36\photoh) circle (0.2\photow);
+         \fill[qcsNavy!30] (0.5\photow,-\photoh) ellipse [x radius=0.42\photow,y radius=0.40\photoh];
+       \end{scope}
+       \node[font=\fontsize{4.5}{5}\selectfont,text=qcsNavy!60]
+         at (0.5\photow,-0.08\photoh) {photo};}}}
+% \member{x cm}{y cm from top}{photo id}{Name}{University / Company}{Level / Title · Country}{email}
+\newcommand{\member}[7]{%
+  \begin{scope}[shift={([xshift=#1cm,yshift=-#2cm]current page.north west)}]
+    \memberphoto{#3}
+  \end{scope}
+  \node[anchor=north west,inner sep=0pt,text width=2.3cm,align=left]
+    at ([xshift=#1cm+\photow+0.18cm,yshift=-#2cm-0.08cm]current page.north west)
+    {{\hyphenpenalty=10000\exhyphenpenalty=10000\color{qcsPurple}\bfseries\fontsize{9.5}{11}\selectfont #4\par}\vspace{0.12cm}
+     {\color{qcsNavy}\fontsize{7.5}{9}\selectfont #5\par}\vspace{0.03cm}
+     {\color{qcsNavy}\fontsize{6.5}{8}\selectfont #6\par}\vspace{0.03cm}
+     {\color{qcsBlue}\fontsize{5.5}{7}\selectfont #7\par}};}
 
-% Section heading inside a slide (e.g. "Direct comparison (small instance):")
-\newcommand{\slabhead}[1]{\par\smallskip{\rmfamily\bfseries #1}\par\smallskip}
+% White bold table-header cell
+\newcommand{\thcell}[1]{\textcolor{white}{\bfseries #1}}
+
+% Purple sub-heading inside a slide (as in the master deck)
+\newcommand{\slabhead}[1]{\par\smallskip{\color{qcsPurple}\bfseries #1}\par\smallskip}
 
 % =====================================================================
-\title{Pitch title\\goes here}
+\newcommand{\pitchtitle}{Pitch title\\goes here}
+\newcommand{\pitchsubtitle}{\teamname{} \textperiodcentered{} \teamchallenge}  % from team.json
 
 \begin{document}
 
 % ---------------------------------------------------------------------
-% 1. Title
+% 1. Cover (gradient slide)
 % ---------------------------------------------------------------------
-\begin{frame}[plain,c]
-  \vfill
-  \centering
-  {\usebeamerfont{title}\inserttitle\par}
-  \vfill
+{\setbeamertemplate{background}{\gradientbackground}
+ \setbeamertemplate{headline}{}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    % date & venue
+    \node[anchor=north east,align=right,text=white,inner sep=0pt,font=\fontsize{10}{12}\selectfont]
+      at ([xshift=15.2cm,yshift=-0.70cm]current page.north west)
+      {30 Nov--2 December 2026\\CBPF, Rio de Janeiro};
+    % title (Play Bold) and subtitle (Aleo)
+    \node[anchor=west,align=left,text=white,inner sep=0pt,
+          font=\playfont\bfseries\fontsize{25}{30}\selectfont]
+      at ([xshift=1.15cm,yshift=-4.10cm]current page.north west) {\pitchtitle};
+    \node[anchor=west,text=white,inner sep=0pt,font=\aleofont\fontsize{14}{16}\selectfont]
+      at ([xshift=1.17cm,yshift=-6.05cm]current page.north west) {\pitchsubtitle};
+    % round workshop logo with white ring
+    \fill[white] ([xshift=13.40cm,yshift=-5.05cm]current page.north west) circle (1.71cm);
+    \node[inner sep=0pt] at ([xshift=13.40cm,yshift=-5.05cm]current page.north west)
+      {\includegraphics[width=3.30cm]{logo-workshop}};
+  \end{tikzpicture}
 \end{frame}
+}
 
 % ---------------------------------------------------------------------
 % 2. The problem
@@ -133,50 +234,51 @@
 % ---------------------------------------------------------------------
 \begin{frame}{Results and analysis}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.52\textwidth}
+    \begin{column}{0.53\textwidth}
+      \small
       \begin{itemize}
         \item Results and benchmark
         \item Comparison between classical and quantum
       \end{itemize}
 
-      \slabhead{Direct comparison (small instance):}
+      \slabhead{Direct comparison (small instance)}
       \begin{itemize}
-        \item A table or alternative layout showing: metric $|$ classical baseline
-              result $|$ quantum result $|$ difference
+        \item Table: metric $|$ classical baseline $|$ quantum result $|$ difference
         \item Clearly label whether this is a small test instance used for validation
       \end{itemize}
 
-      \slabhead{Scaling analysis:}
+      \slabhead{Scaling analysis}
       \begin{itemize}
-        \item A chart or table extrapolating resource requirements
+        \item Chart or table extrapolating resource requirements
               (qubits, runtime, etc.) to larger instance sizes
         \item State at what size the quantum method could become
               competitive / advantageous over the classical baseline
       \end{itemize}
     \end{column}
-    \begin{column}{0.44\textwidth}
+    \begin{column}{0.43\textwidth}
       \footnotesize
-      \textit{Small test instance (validation)}\\[0.2em]
+      {\color{qcsRed}\itshape Small test instance (validation)}\\[0.2em]
+      \renewcommand{\arraystretch}{1.15}
       \begin{tabularx}{\linewidth}{@{}Xccc@{}}
-        \toprule
-        Metric & Classical & Quantum & $\Delta$ \\
-        \midrule
+        \rowcolor{qcsNavy}
+        \thcell{Metric} & \thcell{Classical} & \thcell{Quantum} & \thcell{$\Delta$} \\
         --- & --- & --- & --- \\
+        \rowcolor{qcsBlue!8}
         --- & --- & --- & --- \\
         \bottomrule
       \end{tabularx}
 
-      \vspace{0.6em}
-      % Replace with your scaling data / \includegraphics{figures/scaling}
+      \vspace{0.4em}
+      % PLACEHOLDER DATA: replace with your scaling results
       \begin{tikzpicture}
         \begin{axis}[
-            width=\linewidth, height=3.6cm,
+            width=\linewidth, height=3.0cm,
             xlabel={Instance size}, ylabel={Resource},
             tick label style={font=\tiny}, label style={font=\scriptsize},
-            legend style={font=\tiny,draw=none,at={(0.02,0.98)},anchor=north west},
-            axis lines=left, grid=none]
-          \addplot[oqiblue,thick,mark=*,mark size=1pt] coordinates {(1,1) (2,2) (3,4) (4,8) (5,16)};
-          \addplot[oqiteal,thick,mark=square*,mark size=1pt] coordinates {(1,3) (2,5) (3,7) (4,9) (5,11)};
+            legend style={font=\tiny,draw=none,fill=none,at={(0.02,0.98)},anchor=north west},
+            axis lines=left, axis line style={qcsNavy}, grid=none]
+          \addplot[qcsBlue,thick,mark=*,mark size=1pt] coordinates {(1,1) (2,2) (3,4) (4,8) (5,16)};
+          \addplot[qcsOrange,thick,mark=square*,mark size=1pt] coordinates {(1,3) (2,5) (3,7) (4,9) (5,11)};
           \legend{Classical, Quantum}
         \end{axis}
       \end{tikzpicture}
@@ -191,8 +293,8 @@
   \begin{itemize}
     \item Primary SDG chain: computational result $\rightarrow$ operational effect
           $\rightarrow$ SDG target outcome\\
-          (e.g.\ better binding energy estimates $\rightarrow$ more selective membranes
-          $\rightarrow$ lower desalination energy cost $\rightarrow$ SDG 6.1 access to clean water)
+          {\small (e.g.\ better binding energy estimates $\rightarrow$ more selective membranes
+          $\rightarrow$ lower desalination energy cost $\rightarrow$ SDG 6.1 access to clean water)}
     \bigskip
     \item Effects (positive or negative) on other SDGs: name and explain the targets
           and the effects this project has on them.
@@ -223,31 +325,46 @@
 \end{frame}
 
 % ---------------------------------------------------------------------
-% 10. Team
+% 10. Team (gradient slide)
 % ---------------------------------------------------------------------
+{\setbeamertemplate{background}{\gradientbackground}
+ \setbeamertemplate{headline}{}\setbeamertemplate{footline}{}
+ \setbeamercolor{normal text}{fg=white}
 \begin{frame}[plain,c]
-  \vfill
+  \color{white}
+  \vspace*{-0.9cm}
   \begin{columns}[t,onlytextwidth]
     \begin{column}{0.32\textwidth}\centering
-      % \includegraphics[width=0.8\linewidth]{figures/team-logo}
-      {\usebeamerfont{title}Team\\Logo\par}
+      % \includegraphics[width=0.8\linewidth]{team-logo}
+      {\playfont\bfseries\fontsize{22}{26}\selectfont Team\\Logo\par}
     \end{column}
     \begin{column}{0.32\textwidth}\centering
-      {\usebeamerfont{title}Team\\Name\par}
+      {\playfont\bfseries\fontsize{22}{26}\selectfont \teamname\par}  % from team.json
     \end{column}
     \begin{column}{0.32\textwidth}\centering
-      % \includegraphics[width=0.9\linewidth]{figures/team-photo}
-      {\usebeamerfont{title}Team\\Photo\par}
+      % \includegraphics[width=0.9\linewidth]{team-photo}
+      {\playfont\bfseries\fontsize{22}{26}\selectfont Team\\Photo\par}
     \end{column}
   \end{columns}
-  \vspace{0.8cm}
+  \vspace{0.6cm}
   \begin{center}
-    \rmfamily\small
+    \aleofont\small
     List all students and mentors\\
-    Student, University, Level, Country, Email\\[0.6em]
+    Student, University, Level, Country, Email\\[0.5em]
     Mentor, Company, Title, Country, Email
   \end{center}
-  \vfill
+\end{frame}
+}
+
+% ---------------------------------------------------------------------
+% 11. Team members (same layout as "Our six judges" in the master deck)
+%     Generated from team.json (students first, then mentors; 4 per row).
+%     Photos go in figures/team/<photo>.jpg (or .png); missing -> placeholder.
+% ---------------------------------------------------------------------
+\begin{frame}{Our team}
+  \begin{tikzpicture}[remember picture,overlay]
+    \directlua{team.members()}
+  \end{tikzpicture}
 \end{frame}
 
 \end{document}
