@@ -35,6 +35,7 @@
 \usepackage{tabularx}
 \usepackage{colortbl}
 \usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \graphicspath{{figures/}}
@@ -150,6 +151,15 @@
 % Purple sub-heading inside a slide (as in the master deck)
 \newcommand{\slabhead}[1]{\par\smallskip{\color{qcsPurple}\bfseries #1}\par\smallskip}
 
+% Visible marker for content the team still has to fill in
+\newcommand{\todo}[1]{{\color{qcsRed}\bfseries[TODO: #1]}}
+
+% SDG chain box (slide 7)
+\tikzset{sdgbox/.style={draw=qcsBlue,line width=0.6pt,rounded corners=2pt,fill=qcsBlue!6,
+                        text=qcsNavy,align=center,text width=3.05cm,minimum height=1.25cm,
+                        inner sep=3pt,font=\fontsize{7}{8.5}\selectfont,execute at begin node={\hyphenpenalty=10000\relax}},
+         sdgarrow/.style={-{Latex[length=2mm]},line width=1pt,qcsOrange}}
+
 % =====================================================================
 \newcommand{\pitchtitle}{Pitch title\\goes here}
 \newcommand{\pitchsubtitle}{\teamname{} \textperiodcentered{} \teamchallenge}  % from team.json
@@ -184,12 +194,49 @@
 % ---------------------------------------------------------------------
 % 2. The problem
 % ---------------------------------------------------------------------
+% Source: hackathon_challenges.pdf, Challenge 1 (sections 1.1-1.3)
 \begin{frame}{The problem}
-  \begin{itemize}
-    \item Big picture
-    \item Specific SDG sub-target with a specific measurable success metric
-    \item Who is affected and what the real-world consequence of the problem is
-  \end{itemize}
+  \vspace*{-0.25cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.54\textwidth}
+      \footnotesize
+      \slabhead{Big picture}
+      \begin{itemize}
+        \item Brazil's \textbf{PNAE} (school meals) and \textbf{PAA} (food acquisition) buy
+              staples directly from \textbf{family farmers} through public calls.
+        \item In the semi-arid Northeast (Pernambuco and Paraíba), \textbf{droughts hit many
+              regions at once}: harvests fail together, exactly when the programmes need them.
+      \end{itemize}
+      \slabhead{The question}
+      \begin{itemize}
+        \item Which suppliers (\emph{microregion} $\times$ \emph{crop}) should the public buyer
+              contract, within a \textbf{quota per crop}, to get a \textbf{high expected supply}
+              that stays \textbf{resilient to joint climate shocks}?
+        \item Hard because risk lives in pairs (neighbouring Sertão regions; beans and maize
+              planted in the same fields), and quotas couple every choice.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \footnotesize
+      \slabhead{SDG target \& success metric}
+      \begin{itemize}
+        \item \textbf{SDG 2.4}: resilient food production that adapts to drought,
+              serving \textbf{SDG 2.1}: safe, nutritious food all year round.
+        \item Metric: expected supply (R\$/yr) vs.\ supply lost in the worst drought years
+              \todo{chosen risk measure + target value}
+      \end{itemize}
+      \slabhead{Who is affected}
+      \begin{itemize}
+        \item Students in public schools and families in food assistance, who lose
+              meals when deliveries fail.
+        \item Family-farming cooperatives of 40 microregions, whose income depends on
+              these contracts.
+      \end{itemize}
+      \vspace{0.15cm}
+      {\scriptsize\color{qcsBlue}Data: IBGE PAM 1990--2024 (35 harvests) \textperiodcentered{}
+       86 eligible suppliers \textperiodcentered{} $\approx 10^{15}$ possible portfolios}
+    \end{column}
+  \end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------------
@@ -290,15 +337,42 @@
 % 7. SDG impact
 % ---------------------------------------------------------------------
 \begin{frame}{SDG Impact}
-  \begin{itemize}
-    \item Primary SDG chain: computational result $\rightarrow$ operational effect
-          $\rightarrow$ SDG target outcome\\
-          {\small (e.g.\ better binding energy estimates $\rightarrow$ more selective membranes
-          $\rightarrow$ lower desalination energy cost $\rightarrow$ SDG 6.1 access to clean water)}
-    \bigskip
-    \item Effects (positive or negative) on other SDGs: name and explain the targets
-          and the effects this project has on them.
-  \end{itemize}
+  \slabhead{Primary chain: computational result $\rightarrow$ operational effect $\rightarrow$ SDG target}
+  \vspace{0.05cm}
+  \begin{tikzpicture}
+    \node[sdgbox] (a) at (0,0)
+      {\textbf{Risk-aware supplier portfolio}\\(expected supply vs.\ joint drought risk)};
+    \node[sdgbox,right=0.5cm of a] (b)
+      {\textbf{Contracts spread} over regions and crops whose bad years do not coincide};
+    \node[sdgbox,right=0.5cm of b] (c)
+      {\textbf{Fewer simultaneous supply failures} in drought years};
+    \node[sdgbox,right=0.5cm of c,draw=qcsPurple,fill=qcsPurple!8] (d)
+      {\textbf{\color{qcsPurple}SDG 2.4 \& 2.1}\\resilient production, food all year round};
+    \draw[sdgarrow] (a) -- (b);
+    \draw[sdgarrow] (b) -- (c);
+    \draw[sdgarrow] (c) -- (d);
+  \end{tikzpicture}
+
+  \slabhead{Effects on other SDGs}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}Xc@{}}
+    \rowcolor{qcsNavy}
+    \thcell{Target} & \thcell{Effect of this project} & \thcell{+/$-$} \\
+    \textbf{SDG 1.3} social protection &
+      PNAE/PAA are safety nets; more reliable deliveries make them stronger & \textcolor{qcsBlue}{\textbf{+}} \\
+    \rowcolor{qcsBlue!6}
+    \textbf{SDG 1.5 / 2.3} farmer resilience \& income &
+      stable contracts across good and bad years reduce income shocks for family farmers & \textcolor{qcsBlue}{\textbf{+}} \\
+    \textbf{SDG 2.3} small producers &
+      a risk-averse portfolio may \emph{exclude} drought-prone Sertão producers; needs a
+      minimum-participation rule \todo{confirm} & \textcolor{qcsRed}{\textbf{$-$}} \\
+    \rowcolor{qcsBlue!6}
+    \textbf{SDG 13.1 / 13.2} climate adaptation &
+      35 years of drought history built into public-procurement planning & \textcolor{qcsBlue}{\textbf{+}} \\
+    \textbf{SDG 13} emissions &
+      spreading suppliers may lengthen transport routes (not modelled) & \textcolor{qcsRed}{\textbf{$-$}} \\
+  \end{tabularx}
 \end{frame}
 
 % ---------------------------------------------------------------------
