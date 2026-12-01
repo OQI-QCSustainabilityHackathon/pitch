@@ -1,3 +1,4 @@
+% !LW recipe = latexmk (lualatex)
 % =====================================================================
 %  Quanthaton Pitch — Quantum Computing and Sustainability
 %  Hackathon & Workshop · CBPF, Rio de Janeiro · 30 Nov–2 Dec 2026
@@ -36,8 +37,6 @@
 \usepackage{colortbl}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
 \graphicspath{{figures/}}
 
 % ---------- Colours (sampled from the master deck) ---------------------
@@ -64,14 +63,15 @@
 \newlength{\footertop}   \setlength{\footertop}{7.96cm}   % line above footer
 \setbeamersize{text margin left=0.85cm,text margin right=0.85cm}
 
-% Sponsor footer: CBPF · Venturus · CERN | OQI  (y measured from page top)
-\newcommand{\sponsorfooter}{%
+\newcommand{\slidefooter}{%
   \node[anchor=west,inner sep=0pt] at ([xshift=1.40cm,yshift=-8.47cm]current page.north west)
     {\includegraphics[height=0.52cm]{logo-cbpf}};
   \node[inner sep=0pt] at ([xshift=7.62cm,yshift=-8.52cm]current page.north west)
     {\includegraphics[height=0.80cm]{logo-venturus}};
   \node[anchor=west,inner sep=0pt] at ([xshift=11.83cm,yshift=-8.51cm]current page.north west)
-    {\includegraphics[height=0.78cm]{logo-cern-oqi}};}
+    {\includegraphics[height=0.78cm]{logo-cern-oqi}};
+  \node[anchor=east,inner sep=0pt,text=qcsNavy,font=\sffamily\small\bfseries]
+    at ([xshift=-0.48cm,yshift=0.48cm]current page.south east) {\insertframenumber};}
 
 % Content slides: gradient header band + round logo + footer line + sponsors
 \newcommand{\contentbackground}{%
@@ -82,7 +82,7 @@
       {\includegraphics[width=\paperwidth,height=0.08cm]{band}};
     \node[anchor=north,inner sep=0pt] at ([xshift=15.06cm,yshift=-0.07cm]current page.north west)
       {\includegraphics[width=1.21cm]{logo-workshop}};
-    \sponsorfooter
+    \slidefooter
   \end{tikzpicture}}
 
 % Cover / team slides: full gradient + white footer panel + sponsors
@@ -91,7 +91,7 @@
     \node[anchor=north west,inner sep=0pt] at (current page.north west)
       {\includegraphics[width=\paperwidth,height=\paperheight]{bg-title}};
     \fill[white] ([yshift=-7.80cm]current page.north west) rectangle (current page.south east);
-    \sponsorfooter
+    \slidefooter
   \end{tikzpicture}}
 
 \setbeamertemplate{background}{\contentbackground}
@@ -154,7 +154,15 @@
 % Visible marker for content the team still has to fill in
 \newcommand{\todo}[1]{{\color{qcsRed}\bfseries[TODO: #1]}}
 
-% SDG chain box (slide 7)
+% Replace the placeholder with \includegraphics when the figure is ready.
+\newcommand{\figureplaceholder}[2]{%
+  \begin{tikzpicture}
+    \node[draw=qcsBlue!45,densely dashed,fill=qcsBlue!4,rounded corners=2pt,
+          inner sep=0pt,text width=\dimexpr\linewidth-2pt\relax,minimum height=#1,
+          align=center,font=\footnotesize,text=qcsNavy] {#2};
+  \end{tikzpicture}}
+
+% SDG chain box
 \tikzset{sdgbox/.style={draw=qcsBlue,line width=0.6pt,rounded corners=2pt,fill=qcsBlue!6,
                         text=qcsNavy,align=center,text width=3.05cm,minimum height=1.25cm,
                         inner sep=3pt,font=\fontsize{7}{8.5}\selectfont,execute at begin node={\hyphenpenalty=10000\relax}},
@@ -222,8 +230,8 @@
       \begin{itemize}
         \item \textbf{SDG 2.4}: resilient food production that adapts to drought,
               serving \textbf{SDG 2.1}: safe, nutritious food all year round.
-        \item Metric: expected supply (R\$/yr) vs.\ supply lost in the worst drought years
-              \todo{chosen risk measure + target value}
+        \item Compare expected annual supply (R\$/yr) and worst-year shortfall (\%)
+              with a portfolio chosen for supply alone.
       \end{itemize}
       \slabhead{Who is affected}
       \begin{itemize}
@@ -242,99 +250,190 @@
 % ---------------------------------------------------------------------
 % 3. The solution
 % ---------------------------------------------------------------------
+% Sources: Hackathon.pdf, sections 2--5; challenge brief, section 1.3.5;
+% qadmm_complete.tex, stages 1 and 4.
 \begin{frame}{The solution}
-  \framesubtitle{Explain your project very simply in one slide}
-  \begin{itemize}
-    \item Connect it to the problem
-    \item Name of the solution
-    \item Explain concisely and in simple terms what the solution aims to achieve
-  \end{itemize}
-\end{frame}
-
-% ---------------------------------------------------------------------
-% 4. Classical baseline
-% ---------------------------------------------------------------------
-\begin{frame}{Classical Baseline}
-  \begin{itemize}
-    \item Citation of the published, peer-reviewed paper the baseline is drawn from
-    \item Whether the baseline is \textbf{reproduced} (the team ran it themselves)
-          or \textbf{reported} (numbers taken directly from the paper, clearly labelled)
-    \item The exact metric and value from that baseline
-    \item The datasets used
-  \end{itemize}
-\end{frame}
-
-% ---------------------------------------------------------------------
-% 5. Quantum approach justification
-% ---------------------------------------------------------------------
-\begin{frame}{Quantum Approach Justification}
-  \begin{itemize}
-    \item The specific quantum algorithm chosen and a short justification for why it
-          matches the structure of the problem (why quantum methods are being considered)
-    \item Why classical methods break down on this problem class (the bottleneck)
-    \item Simulator or hardware used (e.g.\ IBM Aer and version)
-  \end{itemize}
-\end{frame}
-
-% ---------------------------------------------------------------------
-% 6. Results and analysis
-% ---------------------------------------------------------------------
-\begin{frame}{Results and analysis}
+  \framesubtitle{Risk-aware supplier selection with Q-ADMM}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.53\textwidth}
+    \begin{column}{0.51\textwidth}
       \small
-      \begin{itemize}
-        \item Results and benchmark
-        \item Comparison between classical and quantum
-      \end{itemize}
+      \slabhead{What the model chooses}
+      Select one portfolio of microregion--crop pairs in Pernambuco and Paraíba,
+      with exact quotas for beans, maize and cassava.
 
-      \slabhead{Direct comparison (small instance)}
-      \begin{itemize}
-        \item Table: metric $|$ classical baseline $|$ quantum result $|$ difference
-        \item Clearly label whether this is a small test instance used for validation
-      \end{itemize}
-
-      \slabhead{Scaling analysis}
-      \begin{itemize}
-        \item Chart or table extrapolating resource requirements
-              (qubits, runtime, etc.) to larger instance sizes
-        \item State at what size the quantum method could become
-              competitive / advantageous over the classical baseline
-      \end{itemize}
+      \slabhead{What it optimizes}
+      Balance higher expected supply against joint harvest shortfalls.
+      The Q-ADMM risk term uses only below-trend yields aiming at preventing catastrophic scarcity during severe droughts.
     \end{column}
-    \begin{column}{0.43\textwidth}
-      \footnotesize
-      {\color{qcsRed}\itshape Small test instance (validation)}\\[0.2em]
-      \renewcommand{\arraystretch}{1.15}
-      \begin{tabularx}{\linewidth}{@{}Xccc@{}}
-        \rowcolor{qcsNavy}
-        \thcell{Metric} & \thcell{Classical} & \thcell{Quantum} & \thcell{$\Delta$} \\
-        --- & --- & --- & --- \\
-        \rowcolor{qcsBlue!8}
-        --- & --- & --- & --- \\
-        \bottomrule
-      \end{tabularx}
-
-      \vspace{0.4em}
-      % PLACEHOLDER DATA: replace with your scaling results
-      \begin{tikzpicture}
-        \begin{axis}[
-            width=\linewidth, height=3.0cm,
-            xlabel={Instance size}, ylabel={Resource},
-            tick label style={font=\tiny}, label style={font=\scriptsize},
-            legend style={font=\tiny,draw=none,fill=none,at={(0.02,0.98)},anchor=north west},
-            axis lines=left, axis line style={qcsNavy}, grid=none]
-          \addplot[qcsBlue,thick,mark=*,mark size=1pt] coordinates {(1,1) (2,2) (3,4) (4,8) (5,16)};
-          \addplot[qcsOrange,thick,mark=square*,mark size=1pt] coordinates {(1,3) (2,5) (3,7) (4,9) (5,11)};
-          \legend{Classical, Quantum}
-        \end{axis}
-      \end{tikzpicture}
+    \begin{column}{0.44\textwidth}
+      \small
+      \slabhead{Inputs and limits}
+      \begin{itemize}
+        \item 35 harvests from IBGE PAM (1990--2024). The three instances have 12, 26 and 86 candidates.
+        \item The 5\% supply share and 500\,ha cutoff are model assumptions.
+        \item PAM combines family and non-family farms. The backtest reuses the years used to estimate risk.
+      \end{itemize}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------------
-% 7. SDG impact
+% 4. Classical baseline
+% ---------------------------------------------------------------------
+% Objectives and counts: qadmm_complete.tex, stage 4.
+% Full exact check: solution/solution1-qadmm/results/qiskit_and_exact86_verification.json.
+\begin{frame}{Classical Baseline}
+  \framesubtitle{Team runs on the official IBGE PAM instances}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.43\textwidth}
+      \small
+      \slabhead{Classical ADMM-KKT}
+      Uses the same relaxation and rounding as Q-ADMM, with a classical linear solve in each iteration.
+      \slabhead{Supply-only greedy}
+      Fills each crop quota with the highest-supply candidates.
+    \end{column}
+    \begin{column}{0.53\textwidth}
+      \small
+      \slabhead{Exact reference scores}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xr@{}}
+        \rowcolor{qcsNavy}
+        \thcell{Suppliers} & \thcell{Exact method} & \thcell{Score} \\
+        12 & Enumerate 96 portfolios & 8.1419 \\
+        \rowcolor{qcsBlue!6}
+        26 & Enumerate 59,400 portfolios & 14.5302 \\
+        86 & Mixed-integer solve (HiGHS) & 26.9453 \\
+        \bottomrule
+      \end{tabularx}
+
+      \smallskip
+      {\footnotesize Score = normalized supply minus the downside-risk penalty ($\lambda=0.5$).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 5. Quantum approach justification
+% ---------------------------------------------------------------------
+% Candidates: Hackathon.pdf, sections 6.1--6.6; qadmm_complete.tex, stages 2--3.
+\begin{frame}{Quantum Approach Justification}
+  \framesubtitle{Candidate algorithms from the model structure}
+  \small
+  The \href{https://quantumalgorithmzoo.org/}{Quantum Algorithm Zoo} points to two relevant families.
+  QAOA searches binary portfolios. Quantum linear-system solvers fit the repeated solve in ADMM.
+
+  \medskip
+  \renewcommand{\arraystretch}{1.17}
+  \begin{tabularx}{\linewidth}{@{}p{4cm}>{\raggedright\arraybackslash}X@{}}
+    \rowcolor{qcsNavy}
+    \thcell{Candidate} & \thcell{Treatment of crop quotas} \\
+    Direct QUBO + QAOA & Add quota penalties to a fixed binary objective. \\
+    \rowcolor{qcsBlue!6}
+    XY-QAOA & Start in a feasible state and swap selections within each crop. \\
+    Q-ADMM + QAOA & Solve a sequence of binary subproblems and coordinate with a classical quota step. \\
+    \rowcolor{qcsBlue!6}
+    \textbf{Q-ADMM + QSVT} & Solve a continuous relaxation and enforce exact quotas in the final rounding. \\
+    \bottomrule
+  \end{tabularx}
+
+  \medskip
+  Exhaustive search would examine about $10^{15}$ feasible portfolios at 86 suppliers.
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 6. Direct QUBO + QAOA
+% ---------------------------------------------------------------------
+% Solution 2 implementation: Test_benchmark_qaoa_small_instance.ipynb.
+\begin{frame}{Direct QUBO + QAOA}
+  \framesubtitle{Search over binary supplier choices}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.51\textwidth}
+      \small
+      Each bit selects one supplier. The QUBO minimizes the negative portfolio
+      score plus a penalty for each quota violation.
+      \[
+        -J(x) + A\sum_c\biggl(\sum_{i\in c}x_i-q_c\biggr)^2
+      \]
+      \begin{itemize}
+        \item Map the fixed QUBO to an Ising Hamiltonian and sample with QAOA.
+        \item The X mixer can sample infeasible portfolios. Retain the best sample that meets all quotas.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \figureplaceholder{3.45cm}{QAOA benchmark figure goes here\\[0.4em]
+        \scriptsize Feasible-sample rate and objective gap}
+
+      \smallskip
+      {\footnotesize On the 12-supplier instance, QAOA (ideal Ket/KBW simulation)
+       matched exact enumeration in two of three runs. GRASP + simulated annealing
+       matched it in all three runs.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 7. Q-ADMM with QSVT
+% ---------------------------------------------------------------------
+\begin{frame}{Q-ADMM with QSVT}
+  \framesubtitle{Use the quantum circuit for the repeated linear solve}
+  \small
+  \begin{enumerate}
+    \setlength{\itemsep}{0.35em}
+    \item \textbf{Model supply and risk.} Build the downside risk matrix from co-occurring yield shortfalls.
+    \item \textbf{Prepare the linear system.} Relax binary choices to weights between 0 and 1
+          and encode the quota-constrained system once.
+    \item \textbf{Run the hybrid loop.} Use quantum singular value transformation (QSVT)
+          for the linear solve. Update the bounds and multipliers classically.
+    \item \textbf{Recover contracts.} Round to the exact quotas, then improve the selection with same-crop swaps.
+  \end{enumerate}
+
+  \slabhead{Simulation and limits}
+  Qiskit Statevector benchmarks use 10, 11 and 15 logical qubits, including ancillas.
+  Circuit depth, state preparation and readout also affect hardware cost.
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 8. Q-ADMM and direct QAOA comparison
+% ---------------------------------------------------------------------
+\begin{frame}[c]{Q-ADMM vs.\ direct QAOA}
+  \centering
+  \includegraphics[width=\linewidth,height=6cm,keepaspectratio]{comparison-QUBO-QAOA-Q_ADMM.png}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 9. Results and analysis
+% ---------------------------------------------------------------------
+% Values: solution/solution1-qadmm/results/benchmarks_12_26_86.csv.
+\begin{frame}{Results and analysis}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.53\textwidth}
+      \footnotesize
+      \slabhead{12 suppliers \textperiodcentered{} small-instance validation}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+        \rowcolor{qcsNavy}
+        \thcell{Metric} & \thcell{Exact} & \thcell{Q-ADMM} & \thcell{$\Delta$} \\
+        Objective score & 8.1419 & 8.1419 & 0.0000 \\
+        \rowcolor{qcsBlue!6}
+        2012 loss & 66.12\% & 66.12\% & 0.00 pp \\
+        \bottomrule
+      \end{tabularx}
+
+      \medskip
+      \slabhead{86 suppliers \textperiodcentered{} historical backtest}
+      Q-ADMM and classical ADMM both reduce estimated 2012 loss from
+      65.82\% (supply-only greedy) to 54.27\%. The corresponding expected annual
+      supply falls from R\$31.53m to R\$25.51m.
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \figureplaceholder{4.5cm}{Resource-scaling figure goes here\\[0.4em]
+        \scriptsize Logical qubits by supplier count}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 10. SDG impact
 % ---------------------------------------------------------------------
 \begin{frame}{SDG Impact}
   \slabhead{Primary chain: computational result $\rightarrow$ operational effect $\rightarrow$ SDG target}
@@ -376,17 +475,31 @@
 \end{frame}
 
 % ---------------------------------------------------------------------
-% 8. Next steps
+% 11. Next steps
 % ---------------------------------------------------------------------
-\begin{frame}{Next steps}
-  \begin{itemize}
-    \item With more time, how would you improve your solution?
-    \item Mention any last argument that would differentiate you from the other teams
-  \end{itemize}
+\begin{frame}[c]{Next steps}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.44\textwidth}
+      \slabhead{Fault-tolerant quantum computers}
+      Estimate the physical qubits and runtime Q-ADMM would need on
+      error-corrected hardware.
+
+      \medskip
+      \slabhead{Application across Brazil}
+      Extend the procurement model from the Northeast to all of Brazil
+      using municipal harvest data and regional climate scenarios.
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=5.65cm,keepaspectratio]{brazil_scalability.png}
+      \par
+      {\scriptsize Illustrative nationwide scenario}
+    \end{column}
+  \end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------------
-% 9. AI disclaimer
+% 12. AI disclaimer
 % ---------------------------------------------------------------------
 \begin{frame}{AI Disclaimer}
   \begin{itemize}
@@ -399,7 +512,7 @@
 \end{frame}
 
 % ---------------------------------------------------------------------
-% 10. Team (gradient slide)
+% 13. Team (gradient slide)
 % ---------------------------------------------------------------------
 {\setbeamertemplate{background}{\gradientbackground}
  \setbeamertemplate{headline}{}\setbeamertemplate{footline}{}
@@ -431,7 +544,7 @@
 }
 
 % ---------------------------------------------------------------------
-% 11. Team members (same layout as "Our six judges" in the master deck)
+% 14. Team members (same layout as "Our six judges" in the master deck)
 %     Generated from team.json (students first, then mentors; 4 per row).
 %     Photos go in figures/team/<photo>.jpg (or .png); missing -> placeholder.
 % ---------------------------------------------------------------------

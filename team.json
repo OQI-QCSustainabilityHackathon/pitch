@@ -7,58 +7,57 @@
     {
       "name": "Nara Moraes",
       "photo": "nara-moraes",
-      "university": "University",
+      "university": "USP - Universidade de São Paulo",
       "level": "Master student",
       "country": "Brazil",
       "email": "nara.moraes@usp.br"
     },
     {
       "name": "Ernesto Lana",
-      "photo": "ernesto-lana",
-      "university": "University",
-      "level": "Level",
-      "country": "Country",
-      "email": "email@domain"
+      "photo": "ernesto",
+      "university": "Forulus",
+      "country": "Ecuador",
+      "email": "e.p.lana@ieee.org"
     },
     {
       "name": "Andre Obregon",
       "photo": "andre-obregon",
-      "university": "University",
-      "level": "Level",
-      "country": "Country",
-      "email": "email@domain"
+      "university": "Pontificia Universidad Católica del Perú",
+      "level": "Msc",
+      "country": "Peru",
+      "email": "a20234414@pucp.edu.pe"
     },
     {
       "name": "Cassiana Lucas",
       "photo": "cassiana-lucas",
-      "university": "University",
-      "level": "Level",
-      "country": "Country",
-      "email": "email@domain"
+      "university": "FURG - Universidade Federal do Rio Grande",
+      "level": "Undergraduate",
+      "country": "Brazil",
+      "email": "cassiana.s.lucas@gmail.com"
     },
     {
       "name": "Luciana Dias",
       "photo": "luciana-dias",
-      "university": "University",
-      "level": "Master Degree",
+      "university": "CBPF",
+      "level": "Master degree",
       "country": "Brazil",
       "email": "luciana@cbpf.br"
     },
     {
-      "name": "Ronaldo Navarro",
+     "name": "Ronaldo Navarro",
       "photo": "ronaldo-navarro",
-      "university": "University",
-      "level": "Level",
-      "country": "Country",
-      "email": "email@domain"
+      "university": "Universidad Nacional Autónoma de Mexico",
+      "level": "PhD student",
+      "country": "Mexico",
+      "email": "ronaldonavarro@estudiantes.fisica.unam.mx"
     },
     {
-      "name": "Abel",
+      "name": "Abel Alejos",
       "photo": "abel",
-      "university": "University",
-      "level": "Level",
-      "country": "Country",
-      "email": "email@domain"
+      "university": "IFT-UNESP",
+      "level": "PhD student",
+      "country": "Perú",
+      "email": "abel.alejos@unesp.br"
     }
   ],
   "mentors": [
