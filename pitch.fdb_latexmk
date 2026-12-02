@@ -1,5 +1,5 @@
 # Fdb version 4
-["lualatex"] 1796218751.99972 "pitch.tex" "pitch.pdf" "pitch" 1796218756.56848 0
+["lualatex"] 1796219560.60652 "pitch.tex" "pitch.pdf" "pitch" 1796219565.09628 0
   "/System/Library/Fonts/Supplemental/Arial Bold.ttf" 1792665496 750984 142301adf4e0699237f9e11a77761d0d ""
   "/System/Library/Fonts/Supplemental/Arial Italic.ttf" 1792665496 553284 fc5a615cbac741096cb2f74d2551184e ""
   "/System/Library/Fonts/Supplemental/Arial.ttf" 1792665496 773236 07d53b5b4d43b671764d7075be494019 ""
@@ -310,6 +310,7 @@
   "figures/problem/risk_correlation_a_full.pdf" 1796213119.4208 40366 e45688ccf7160d97831bd6b7a99981ef ""
   "figures/problem/risk_correlation_b_medium.pdf" 1796213119.56025 23190 17738d49a6f2bd28dcdb3564474c2100 ""
   "figures/problem/risk_correlation_c_small.pdf" 1796213119.75072 23651 5e85f084ada9be591fe8f1fecb35b05c ""
+  "figures/qrcode/qrcode.png" 1796219504.103 16869 8c703078354d6f6173c1daca05e9f9b0 ""
   "figures/team/abel_alejos.png" 1796218069.20682 1849682 8fc4a58bc76ca667c84037eb2189ff3b ""
   "figures/team/andre_obregon.png" 1796218659.17904 2829870 63dd074a72b2d9cfb2ea9e63418aa02b ""
   "figures/team/cassiana_lucas.png" 1796217968.01175 3755858 411cf3d8cd2b912c866564c791615a11 ""
@@ -320,10 +321,10 @@
   "figures/team/ronaldo_navarro.png" 1796218718.17241 4804556 f66fe3a5d9c9f5f496f331a895f7c39a ""
   "fonts/Aleo-Regular.ttf" 1796128800.72703 71432 c3a10fe7ad500868ee7b02fe0bda3ada ""
   "fonts/Play-Bold.ttf" 1796128781.03251 210704 f0dbb3f25a7752b46879574ab656c2c6 ""
-  "pitch.aux" 1796218756.21588 3588 8319ef9e57a626750cbf349aac197233 "lualatex"
-  "pitch.nav" 1796218756.21681 1574 f5abf7444d939a8c2cd188b6df8c9c87 "lualatex"
-  "pitch.out" 1796218753.12151 0 d41d8cd98f00b204e9800998ecf8427e "lualatex"
-  "pitch.tex" 1796218129.59059 27119 48cb0d5600d600a7c91adeda5c339624 ""
+  "pitch.aux" 1796219564.75335 3632 0c7319262b107152078614ff375df641 "lualatex"
+  "pitch.nav" 1796219564.75421 1574 f5abf7444d939a8c2cd188b6df8c9c87 "lualatex"
+  "pitch.out" 1796219561.64212 0 d41d8cd98f00b204e9800998ecf8427e "lualatex"
+  "pitch.tex" 1796219555.37194 26989 9ab7e50e449114cbca606a4bcc8ecdbc ""
   "team.json" 1796218751.59451 1837 91e1b1a290cb7474656c9ee71c4bd02e ""
   "team.lua" 1796142716.03736 2810 5b9d9c4f67ccfc7624be0207c6ad9eb7 ""
   (generated)
