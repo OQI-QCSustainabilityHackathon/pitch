@@ -377,121 +377,174 @@
 \end{frame}
 
 % ---------------------------------------------------------------------
-% 5. Quantum approach justification
+% 5. Why Q-ADMM
 % ---------------------------------------------------------------------
-% Candidates: Hackathon.pdf, sections 6.1--6.6; qadmm_complete.tex, stages 2--3.
-\begin{frame}{Quantum Approach Justification}
-  \framesubtitle{Candidate algorithms from the model structure}
-  \small
-  The \href{https://quantumalgorithmzoo.org/}{Quantum Algorithm Zoo} points to two relevant families.
-  QAOA searches binary portfolios. Quantum linear-system solvers fit the repeated solve in ADMM.
-
-  \medskip
-  \renewcommand{\arraystretch}{1.17}
-  \begin{tabularx}{\linewidth}{@{}p{4cm}>{\raggedright\arraybackslash}X@{}}
-    \rowcolor{qcsNavy}
-    \thcell{Candidate} & \thcell{Treatment of crop quotas} \\
-    Direct QUBO + QAOA & Add quota penalties to a fixed binary objective. \\
-    \rowcolor{qcsBlue!6}
-    XY-QAOA & Start in a feasible state and swap selections within each crop. \\
-    Q-ADMM + QAOA & Solve a sequence of binary subproblems and coordinate with a classical quota step. \\
-    \rowcolor{qcsBlue!6}
-    \textbf{Q-ADMM + QSVT} & Solve a continuous relaxation and enforce exact quotas in the final rounding. \\
-    \bottomrule
-  \end{tabularx}
-
-  \medskip
-  Exhaustive search would examine about $10^{15}$ feasible portfolios at 86 suppliers.
-\end{frame}
-
-% ---------------------------------------------------------------------
-% 6. Direct QUBO + QAOA
-% ---------------------------------------------------------------------
-% Solution 2 implementation: Test_benchmark_qaoa_small_instance.ipynb.
-\begin{frame}{Direct QUBO + QAOA}
-  \framesubtitle{Search over binary supplier choices}
+% Numbers: Challenge-1 notebook 05 and comparison_results/benchmark_results.csv
+\begin{frame}{Why Q-ADMM}
+  \framesubtitle{A quantum linear solve with a guaranteed error, inside exact quotas}
+  \vspace*{-0.1cm}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.51\textwidth}
-      \small
-      Each bit selects one supplier. The QUBO minimizes the negative portfolio
-      score plus a penalty for each quota violation.
-      \[
-        -J(x) + A\sum_c\biggl(\sum_{i\in c}x_i-q_c\biggr)^2
-      \]
-      \begin{itemize}
-        \item Map the fixed QUBO to an Ising Hamiltonian and sample with QAOA.
-        \item The X mixer can sample infeasible portfolios. Retain the best sample that meets all quotas.
+    \begin{column}{0.56\textwidth}
+      \footnotesize
+      \begin{itemize}\setlength{\itemsep}{0.45em}
+        \item \textbf{Exact constraints.} ADMM keeps the crop quotas exact; the quantum computer
+              does what it is good at, a linear solve.
+        \item \textbf{Accuracy by construction.} A fixed Chebyshev polynomial of $A^{-1}$ (QSVT / LCU):
+              no training loop, an error bound set in advance.
+        \item \textbf{Few qubits.} The register grows with $\log_2$ of the system size:
+              10, 11 and 15 qubits for 12, 26 and 86 suppliers.
+        \item \textbf{Well conditioned.} The ADMM term $\rho I$ cuts the condition number
+              14$\times$ (45 $\rightarrow$ 3.2), so the polynomial stays short.
+        \item \textbf{Built in Ket.} \texttt{around}, \texttt{adj}, \texttt{control} and \texttt{evolve};
+              state fidelity 0.9999999 against the exact solve.
       \end{itemize}
     \end{column}
-    \begin{column}{0.45\textwidth}
-      \figureplaceholder{3.45cm}{QAOA benchmark figure goes here\\[0.4em]
-        \scriptsize Feasible-sample rate and objective gap}
-
-      \smallskip
-      {\footnotesize On the 12-supplier instance, QAOA (ideal Ket/KBW simulation)
-       matched exact enumeration in two of three runs. GRASP + simulated annealing
-       matched it in all three runs.}
+    \begin{column}{0.40\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{results/qubits_qadmm.pdf}
+      \par{\scriptsize Qubits of the Q-ADMM circuit (system + ancilla + selector)}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------------
-% 7. Q-ADMM with QSVT
+% 6. How Q-ADMM works
 % ---------------------------------------------------------------------
-\begin{frame}{Q-ADMM with QSVT}
-  \framesubtitle{Use the quantum circuit for the repeated linear solve}
-  \small
-  \begin{enumerate}
-    \setlength{\itemsep}{0.35em}
-    \item \textbf{Model supply and risk.} Build the downside risk matrix from co-occurring yield shortfalls.
-    \item \textbf{Prepare the linear system.} Relax binary choices to weights between 0 and 1
-          and encode the quota-constrained system once.
-    \item \textbf{Run the hybrid loop.} Use quantum singular value transformation (QSVT)
-          for the linear solve. Update the bounds and multipliers classically.
-    \item \textbf{Recover contracts.} Round to the exact quotas, then improve the selection with same-crop swaps.
-  \end{enumerate}
-
-  \slabhead{Simulation and limits}
-  Qiskit Statevector benchmarks use 10, 11 and 15 logical qubits, including ancillas.
-  Circuit depth, state preparation and readout also affect hardware cost.
-\end{frame}
-
-% ---------------------------------------------------------------------
-% 8. Q-ADMM and direct QAOA comparison
-% ---------------------------------------------------------------------
-\begin{frame}[c]{Q-ADMM vs.\ direct QAOA}
+% Figure: Challenge-1/notebooks/challenge1/assets/make_method_schematics.py (qadmm_pitch)
+\begin{frame}{Q-ADMM: a quantum linear solve inside ADMM}
+  \framesubtitle{Implemented and simulated end to end in Ket}
+  \vspace*{-0.15cm}
   \centering
-  \includegraphics[width=\linewidth,height=6cm,keepaspectratio]{comparison-QUBO-QAOA-Q_ADMM.png}
+  \includegraphics[width=\linewidth,height=3.65cm,keepaspectratio]{results/qadmm_scheme.png}
+  \par\vspace{0.05cm}
+  \raggedright\footnotesize
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.1em}
+        \item \textbf{Relax} the 0/1 choices; ADMM splits the problem into a linear system and a projection.
+        \item \textbf{Solve} $Aw=b$ with a Chebyshev polynomial of $A^{-1}$ (QSVT / LCU) in Ket.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.1em}
+        \item \textbf{Project} onto $[0,1]$ and update the duals classically; repeat 20 times.
+        \item \textbf{Round} to exact quotas (5 per crop), then same-crop swaps.
+      \end{itemize}
+    \end{column}
+  \end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------------
-% 9. Results and analysis
+% 9. Results
 % ---------------------------------------------------------------------
-% Values: solution/solution1-qadmm/results/benchmarks_12_26_86.csv.
-\begin{frame}{Results and analysis}
+% Values: Challenge-1/notebooks/challenge1/comparison_results/benchmark_results.csv
+\begin{frame}{Results}
+  \framesubtitle{Q-ADMM finds the proven optimum on every instance}
+  \vspace*{-0.2cm}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.53\textwidth}
-      \footnotesize
-      \slabhead{12 suppliers \textperiodcentered{} small-instance validation}
-      \renewcommand{\arraystretch}{1.2}
+    \begin{column}{0.52\textwidth}
+      \scriptsize
+      \renewcommand{\arraystretch}{1.12}
       \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
         \rowcolor{qcsNavy}
-        \thcell{Metric} & \thcell{Exact} & \thcell{Q-ADMM} & \thcell{$\Delta$} \\
-        Objective score & 8.1419 & 8.1419 & 0.0000 \\
+        \thcell{Q-ADMM in Ket \textperiodcentered{} suppliers} & \thcell{12} & \thcell{26} & \thcell{86} \\
+        Qubits & 10 & 11 & 15 \\
         \rowcolor{qcsBlue!6}
-        2012 loss & 66.12\% & 66.12\% & 0.00 pp \\
+        Condition number $\kappa$ & 3.2 & 4.9 & 13.3 \\
+        Polynomial degree & 33 & 51 & 135 \\
+        \rowcolor{qcsBlue!6}
+        Fidelity vs.\ exact solve & 0.9999999 & 0.9999999 & 0.9999999 \\
+        \textbf{Gap to proven optimum} & \textbf{0\,\%} & \textbf{0\,\%} & \textbf{0\,\%} \\
+        \bottomrule
+      \end{tabularx}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \scriptsize
+      \slabhead{86 suppliers: Q-ADMM vs.\ buying by supply alone}
+      \vspace*{-0.1cm}
+      \begin{itemize}\setlength{\itemsep}{0.05em}
+        \item Worst year (2012) shortfall: \textbf{65.8\,\% $\rightarrow$ 54.3\,\%}
+        \item Tail loss (10\,\% CVaR): 53.4\,\% $\rightarrow$ 45.6\,\%
+        \item Expected supply: R\$\,31.5\,m $\rightarrow$ R\$\,25.5\,m per year
+        \item Greedy is 36.7\,\% below the optimal objective
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \centering
+  \includegraphics[width=\linewidth,height=2.75cm,keepaspectratio]{results/resilience_86.pdf}
+  \par{\tiny 86 suppliers, 35 harvests (1990--2024). Optimum proven by an exact MILP (HiGHS).}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 9a. When Q-ADMM pays off
+% ---------------------------------------------------------------------
+% Figure: figures/results/q-admm-runtime_scaling.png (team's asymptotic estimate)
+\begin{frame}{When does Q-ADMM pay off?}
+  \framesubtitle{Not at hackathon sizes; at the scale of a national programme}
+  \vspace*{-0.2cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.58\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{results/q-admm-runtime_scaling.png}
+    \end{column}
+    \begin{column}{0.39\textwidth}
+      \footnotesize
+      \slabhead{Three regimes}
+      \begin{itemize}\setlength{\itemsep}{0.35em}
+        \item \textbf{$N \le 86$ (this hackathon):} classical solvers are faster.
+              Q-ADMM here is a validated prototype.
+        \item \textbf{$N \approx 10^{3}$: relative advantage.} Q-ADMM overtakes the dense
+              classical ADMM, $O(N^{3})$.
+        \item \textbf{$N \gtrsim 2\times10^{5}$: absolute advantage} on a fault-tolerant computer,
+              beyond the best low-rank classical solver, $O(N)$.
+      \end{itemize}
+      \smallskip
+      {\scriptsize Brazil: 5,570 municipalities $\times$ 3 crops $\approx 1.7\times10^{4}$ candidates,
+       already in the relative-advantage regime.}
+    \end{column}
+  \end{columns}
+  \vspace{0.05cm}
+  {\tiny * Illustrative operation counts. The quantum curve assumes efficient loading of $A$ and $b$
+   and reading only the quantities ADMM needs; reading the full solution vector would add $O(N)$.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 9b. Limits and the road to fault tolerance
+% ---------------------------------------------------------------------
+% Numbers: Challenge-1 notebook 05 (Fault tolerance box), comparison_results/ft_estimate.json
+\begin{frame}{Limits and the road to fault tolerance}
+  \framesubtitle{What a hardware run of Q-ADMM would need}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.50\textwidth}
+      \footnotesize
+      \slabhead{Honest limits today}
+      \begin{itemize}\setlength{\itemsep}{0.15em}
+        \item The circuit is compiled from the spectral decomposition of $A$:
+              right for validating the solver, not yet a speed-up.
+        \item Reading the full vector $w$ needs many shots; postselection succeeds
+              0.27\,\% of the time on 86 suppliers.
+        \item At these sizes the exact MILP solves the problem in about 1\,s.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \footnotesize
+      \slabhead{Fault-tolerant estimate (86 suppliers)}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabularx}{\linewidth}{@{}Xr@{}}
+        \rowcolor{qcsNavy}
+        \thcell{Per linear solve} & \thcell{} \\
+        Logical qubits & 15 \\
+        \rowcolor{qcsBlue!6}
+        Data qubits at distance 3 (atoms / ions) & 135 / 105 \\
+        T gates (estimate) & $\approx 2\times10^{6}$ \\
+        \rowcolor{qcsBlue!6}
+        Code distance for $<$10\,\% failure & 13 \\
         \bottomrule
       \end{tabularx}
 
-      \medskip
-      \slabhead{86 suppliers \textperiodcentered{} historical backtest}
-      Q-ADMM and classical ADMM both reduce estimated 2012 loss from
-      65.82\% (supply-only greedy) to 54.27\%. The corresponding expected annual
-      supply falls from R\$31.53m to R\$25.51m.
-    \end{column}
-    \begin{column}{0.43\textwidth}
-      \figureplaceholder{4.5cm}{Resource-scaling figure goes here\\[0.4em]
-        \scriptsize Logical qubits by supplier count}
+      \smallskip
+      {\scriptsize Next: block-encode $A$ from its entries and read only the quantities ADMM needs.}
     \end{column}
   \end{columns}
 \end{frame}
