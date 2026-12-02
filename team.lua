@@ -47,9 +47,9 @@ function M.name()      tex.sprint(esc(M.data.team.name)) end
 function M.challenge() tex.sprint(esc(M.data.team.challenge)) end
 
 -- Grid of \member entries: students first, then mentors; 4 per row.
-local COLS  = { 0.55, 4.40, 8.25, 12.10 }   -- x (cm) of each column
-local TOP   = 1.95                           -- default y (cm) of the first row
-local STEP  = 3.00                           -- default vertical distance between rows (cm)
+local COLS  = { 0.65, 4.35, 8.05, 11.75 }   -- x (cm) of each card (3.55 cm wide)
+local TOP   = 1.55                           -- default y (cm) of the first row
+local STEP  = 2.98                           -- default vertical distance between rows (cm)
 local MAX   = 8                              -- 2 rows fit between header and footer
 
 function M.members(top, step)
@@ -70,7 +70,7 @@ function M.members(top, step)
     local x = COLS[(i - 1) % #COLS + 1]
     local y = top + math.floor((i - 1) / #COLS) * step
     tex.sprint(string.format("\\member{%.2f}{%.2f}{%s}{%s}{%s}{%s}{%s}",
-      x, y, esc(p[2] or ""), esc(p[1]), esc(p[3]), p[4], esc(p[5])))
+      x, y, esc(p[2] or ""), esc(p[1]), esc(p[3]), p[4], (esc(p[5]):gsub("@", "@\\allowbreak{}"))))
   end
 end
 

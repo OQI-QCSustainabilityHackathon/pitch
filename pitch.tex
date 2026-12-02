@@ -117,8 +117,8 @@
 % ---------- Team members (layout of the master's "Our six judges") -----
 % Photo: put figures/team/<id>.jpg (or .png), portrait ~3:4.
 % If the file is missing, a grey placeholder silhouette is drawn instead.
-\newlength{\photow}  \setlength{\photow}{1.25cm}
-\newlength{\photoh}  \setlength{\photoh}{1.62cm}
+\newlength{\photow}  \setlength{\photow}{1.2cm}
+\newlength{\photoh}  \setlength{\photoh}{1.4cm}
 % draws the photo (or placeholder) with its top-left corner at the current origin
 % The photo fills the frame by height and is cropped at the sides (no stretching).
 \newcommand{\croppedphoto}[1]{%
@@ -140,16 +140,20 @@
        \node[font=\fontsize{4.5}{5}\selectfont,text=qcsNavy!60]
          at (0.5\photow,-0.08\photoh) {photo};}}}
 % \member{x cm}{y cm from top}{photo id}{Name}{University / Company}{Level / Title · Country}{email}
+% A card: photo on top, centred text below, in a column \cardw wide; no hyphenation.
+\newlength{\cardw}  \setlength{\cardw}{3.55cm}
 \newcommand{\member}[7]{%
-  \begin{scope}[shift={([xshift=#1cm,yshift=-#2cm]current page.north west)}]
+  \begin{scope}[shift={([xshift=#1cm+0.5\cardw-0.5\photow,yshift=-#2cm]current page.north west)}]
     \memberphoto{#3}
+    \draw[qcsNavy!25,line width=0.4pt] (0,0) rectangle (\photow,-\photoh);
   \end{scope}
-  \node[anchor=north west,inner sep=0pt,text width=2.3cm,align=left]
-    at ([xshift=#1cm+\photow+0.18cm,yshift=-#2cm-0.08cm]current page.north west)
-    {{\hyphenpenalty=10000\exhyphenpenalty=10000\color{qcsPurple}\bfseries\fontsize{9.5}{11}\selectfont #4\par}\vspace{0.12cm}
-     {\color{qcsNavy}\fontsize{7.5}{9}\selectfont #5\par}\vspace{0.03cm}
-     {\color{qcsNavy}\fontsize{6.5}{8}\selectfont #6\par}\vspace{0.03cm}
-     {\color{qcsBlue}\fontsize{5.5}{7}\selectfont #7\par}};}
+  \node[anchor=north,inner sep=0pt,text width=\cardw,align=center]
+    at ([xshift=#1cm+0.5\cardw,yshift=-#2cm-\photoh-0.12cm]current page.north west)
+    {\hyphenpenalty=10000\exhyphenpenalty=10000\sloppy
+     {\color{qcsPurple}\bfseries\fontsize{9}{10.5}\selectfont #4\par}\vspace{0.06cm}
+     {\color{qcsNavy}\fontsize{6.6}{7.8}\selectfont #5\par}\vspace{0.03cm}
+     {\color{qcsNavy!75}\fontsize{6}{7}\selectfont #6\par}\vspace{0.03cm}
+     {\color{qcsBlue}\fontsize{5.6}{6.8}\selectfont #7\par}};}
 
 % White bold table-header cell
 \newcommand{\thcell}[1]{\textcolor{white}{\bfseries #1}}
@@ -175,8 +179,8 @@
          sdgarrow/.style={-{Latex[length=2mm]},line width=1pt,qcsOrange}}
 
 % =====================================================================
-\newcommand{\pitchtitle}{Pitch title\\goes here}
-\newcommand{\pitchsubtitle}{\teamname{} \textperiodcentered{} \teamchallenge}  % from team.json
+\newcommand{\pitchtitle}{Quantum Computing for\\Sustainable Procurement}
+\newcommand{\pitchsubtitle}{A Hybrid Q-ADMM Approach}
 
 \begin{document}
 
@@ -193,10 +197,12 @@
       {30 Nov--2 December 2026\\CBPF, Rio de Janeiro};
     % title (Play Bold) and subtitle (Aleo)
     \node[anchor=west,align=left,text=white,inner sep=0pt,
-          font=\playfont\bfseries\fontsize{25}{30}\selectfont]
-      at ([xshift=1.15cm,yshift=-4.10cm]current page.north west) {\pitchtitle};
+          font=\playfont\bfseries\fontsize{22.5}{27}\selectfont]
+      at ([xshift=1.15cm,yshift=-3.55cm]current page.north west) {\pitchtitle};
+    \node[anchor=north west,align=left,text=white,inner sep=0pt,font=\aleofont\itshape\fontsize{16}{19}\selectfont]
+      at ([xshift=1.17cm,yshift=-4.75cm]current page.north west) {\pitchsubtitle};
     \node[anchor=north west,align=left,text=white,inner sep=0pt,font=\aleofont\fontsize{14}{17}\selectfont]
-      at ([xshift=1.17cm,yshift=-5.55cm]current page.north west)
+      at ([xshift=1.17cm,yshift=-5.75cm]current page.north west)
       {\teamname\\{\fontsize{10}{12}\selectfont\teamchallenge}};  % from team.json
     % round workshop logo with white ring
     \fill[white] ([xshift=13.40cm,yshift=-5.05cm]current page.north west) circle (1.71cm);
@@ -624,7 +630,11 @@
     \begin{column}{0.48\textwidth}
       \footnotesize
       \slabhead{Tools}
-      Claude (Anthropic), through Claude Code. \todo{add any other tool the team used}
+      \begin{itemize}\setlength{\itemsep}{0.05em}
+        \item Anthropic Claude Code \textperiodcentered{} Claude Opus 5.5 (medium effort)
+        \item OpenAI Codex \textperiodcentered{} Sol-6.2 (medium effort)
+        \item Google Gemini \textperiodcentered{} Carbon (high effort)
+      \end{itemize}
 
       \slabhead{Where AI supported us}
       \begin{itemize}\setlength{\itemsep}{0.12em}

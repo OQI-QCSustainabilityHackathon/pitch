@@ -460,6 +460,7 @@ OUTPUT pitch.snm
 INPUT ./pitch.aux
 INPUT ./pitch.out
 INPUT /Users/nara/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/streams/aleoregularttf-1.luc
+INPUT /Users/nara/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/streams/aleoitalicttf-1.luc
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb

@@ -1,5 +1,5 @@
 # Fdb version 4
-["lualatex"] 1796222975.14563 "pitch.tex" "pitch.pdf" "pitch" 1796222980.57632 0
+["lualatex"] 1796223853.29084 "pitch.tex" "pitch.pdf" "pitch" 1796223858.26081 0
   "/System/Library/Fonts/Supplemental/Arial Bold.ttf" 1792665496 750984 142301adf4e0699237f9e11a77761d0d ""
   "/System/Library/Fonts/Supplemental/Arial Italic.ttf" 1792665496 553284 fc5a615cbac741096cb2f74d2551184e ""
   "/System/Library/Fonts/Supplemental/Arial.ttf" 1792665496 773236 07d53b5b4d43b671764d7075be494019 ""
@@ -21,8 +21,9 @@
   "/Users/nara/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/lmsans9-regular.luc" 1794924357.39575 128305 15400211ee79e2b6b8f9a6e5d691648b ""
   "/Users/nara/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/play-bold.luc" 1796129467.21449 163908 7ead86a2141a043d26746bf9bdd03639 ""
   "/Users/nara/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/play-regular.luc" 1796129467.16867 167784 684b91c38ef118d7be5f680d3b1776ff ""
+  "/Users/nara/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/streams/aleoitalicttf-1.luc" 1796223509.82649 118348 3c0578dac3a365441d48778a65cd29ae ""
   "/Users/nara/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/streams/aleoregularttf-1.luc" 1796144668.41077 111379 419e31b52782eaf25bc7a0c2a10564d8 ""
-  "/Users/nara/Library/texlive/2026/texmf-var/luatex-cache/generic/names/luaotfload-lookup-cache.luc" 1796221737.21891 16426 67f718789964614c5df7883a5306339e ""
+  "/Users/nara/Library/texlive/2026/texmf-var/luatex-cache/generic/names/luaotfload-lookup-cache.luc" 1796223600.77798 16590 38dc3b8d1f26294ab477331e3c974a6b ""
   "/Users/nara/Library/texlive/2026/texmf-var/luatex-cache/generic/names/luaotfload-names.luc.gz" 1794924354.1646 430309 809a41b1e43e41af25318b61e9631e27 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmmono8-regular.otf" 1255129361 66268 9cda782e3eb1fe3b50d078d2ea7728b5 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman7-regular.otf" 1255129361 110792 5c4b6a3d7f194f073a529b5124a181af ""
@@ -325,14 +326,15 @@
   "figures/team/luciana_dias.png" 1796210676.36332 1398854 e2e5b377a0241479b0c22bf4deb3783a ""
   "figures/team/nara_avila.jpg" 1796210780.50061 258715 4e66aafe2d23a8e3fa0648ef18e9b982 ""
   "figures/team/ronaldo_navarro.png" 1796218718.17241 4804556 f66fe3a5d9c9f5f496f331a895f7c39a ""
+  "fonts/Aleo-Italic.ttf" 1796128799.83013 74552 0e254e66b01360ed0c01035507cfeeb8 ""
   "fonts/Aleo-Regular.ttf" 1796128800.72703 71432 c3a10fe7ad500868ee7b02fe0bda3ada ""
   "fonts/Play-Bold.ttf" 1796128781.03251 210704 f0dbb3f25a7752b46879574ab656c2c6 ""
-  "pitch.aux" 1796222980.18563 3843 b2746e0ae22a843bfbf497a9afdb8a28 "lualatex"
-  "pitch.nav" 1796222980.18645 1667 223530e0d280496bcaab89de82b2e7ab "lualatex"
-  "pitch.out" 1796222976.58922 0 d41d8cd98f00b204e9800998ecf8427e "lualatex"
-  "pitch.tex" 1796222969.02463 32321 221a9b207311b613b2a6782e73750ad7 ""
+  "pitch.aux" 1796223857.86655 3843 b2746e0ae22a843bfbf497a9afdb8a28 "lualatex"
+  "pitch.nav" 1796223857.86739 1667 223530e0d280496bcaab89de82b2e7ab "lualatex"
+  "pitch.out" 1796223854.39029 0 d41d8cd98f00b204e9800998ecf8427e "lualatex"
+  "pitch.tex" 1796223853.0759 32966 b8774cc3c06ac44368a327da34690210 ""
   "team.json" 1796218751.59451 1837 91e1b1a290cb7474656c9ee71c4bd02e ""
-  "team.lua" 1796142716.03736 2810 5b9d9c4f67ccfc7624be0207c6ad9eb7 ""
+  "team.lua" 1796223612.38471 2854 abf04a3f21584f9bd0db1f26ae2dfd6f ""
   (generated)
   "pitch.aux"
   "pitch.log"
