@@ -194,7 +194,7 @@
   \end{tikzpicture}}
 
 % Input / decision / output boxes of the challenge slide
-\tikzset{io/.style={draw=#1,fill=#1!7,rounded corners=3pt,line width=0.8pt,text width=5.9cm,
+\tikzset{io/.style={draw=#1,fill=#1!7,rounded corners=3pt,line width=0.8pt,text width=4.65cm,
                     inner sep=5pt,align=left,font=\footnotesize,text=qcsNavy},
          lab/.style={font=\scriptsize\bfseries,text=#1,anchor=south west,inner sep=1pt}}
 
@@ -246,17 +246,17 @@
   \framesubtitle{Which producers should supply school meals when drought comes?}
   \vspace*{-0.2cm}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.53\textwidth}
+    \begin{column}{0.63\textwidth}
       \centering
       \includegraphics[width=\linewidth]{problem/candidates_map.pdf}
       \par{\scriptsize 86 candidate producers (microregion $\times$ crop) in Paraíba and Pernambuco}
     \end{column}
-    \begin{column}{0.44\textwidth}
+    \begin{column}{0.35\textwidth}
       \begin{tikzpicture}
         \node[io=qcsBlue] (in) at (0,0)
           {$\mu_i$ \quad expected supply of producer $i$\\
            $d_{it}$ \quad harvest vs.\ trend, 1990--2024\\
-           $q$ \quad\;\, quota: 5 beans, 5 maize, 5 cassava};
+           $q$ \quad\;\, quota: 5 per crop};
         \node[lab=qcsBlue] at (in.north west) {INPUT};
         \node[io=qcsOrange,below=0.55cm of in] (dec)
           {$x_i \in \{0,1\}$ \quad contract producer $i$?\\

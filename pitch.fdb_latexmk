@@ -1,5 +1,5 @@
 # Fdb version 4
-["lualatex"] 1796232347.77647 "pitch.tex" "pitch.pdf" "pitch" 1796232352.90269 0
+["lualatex"] 1796232553.08529 "pitch.tex" "pitch.pdf" "pitch" 1796232558.2527 0
   "/System/Library/Fonts/Supplemental/Arial Bold.ttf" 1792665496 750984 142301adf4e0699237f9e11a77761d0d ""
   "/System/Library/Fonts/Supplemental/Arial Italic.ttf" 1792665496 553284 fc5a615cbac741096cb2f74d2551184e ""
   "/System/Library/Fonts/Supplemental/Arial.ttf" 1792665496 773236 07d53b5b4d43b671764d7075be494019 ""
@@ -301,8 +301,8 @@
   "figures/logo-venturus.png" 1796128812.50669 135431 b63cd1ffe889cc481a52f034fdc555e9 ""
   "figures/logo-workshop.png" 1796128812.30999 1230568 e55b7b273c9b1972da2499f2197baeb4 ""
   "figures/problem/candidates_map.pdf" 1796211411.8359 135484 9ce226d22964296099abbd78f4b2f25f ""
-  "figures/problem/risk_own_map.pdf" 1796221687.25892 135373 77e01628672b69c166b1fa35a28748a1 ""
-  "figures/problem/risk_shared_map.pdf" 1796221687.71786 119795 bcde1e438e96540e1fd56f0e875b65b9 ""
+  "figures/problem/risk_own_map.pdf" 1796232552.32744 127252 1d78cd1cae59bcec5706aa2cc78b9349 ""
+  "figures/problem/risk_shared_map.pdf" 1796232552.66076 111686 f5ab79d605d603bca398920f28704363 ""
   "figures/qrcode/qrcode.png" 1796219504.103 16869 8c703078354d6f6173c1daca05e9f9b0 ""
   "figures/results/pipeline_slide.png" 1796227180.44671 122663 df6b479234cace18d51165edf40d16b4 ""
   "figures/results/portfolio_map_232.pdf" 1796231333.94015 400878 586bacc1d0698dee4fdea7b4790bdfe9 ""
@@ -322,10 +322,10 @@
   "fonts/Aleo-Italic.ttf" 1796128799.83013 74552 0e254e66b01360ed0c01035507cfeeb8 ""
   "fonts/Aleo-Regular.ttf" 1796128800.72703 71432 c3a10fe7ad500868ee7b02fe0bda3ada ""
   "fonts/Play-Bold.ttf" 1796128781.03251 210704 f0dbb3f25a7752b46879574ab656c2c6 ""
-  "pitch.aux" 1796232352.52572 3633 96ac3ff3c12728cf3625c4c0e3953a0c "lualatex"
-  "pitch.nav" 1796232352.5265 1574 f5abf7444d939a8c2cd188b6df8c9c87 "lualatex"
-  "pitch.out" 1796232348.9083 0 d41d8cd98f00b204e9800998ecf8427e "lualatex"
-  "pitch.tex" 1796232347.55268 25573 5aa7769c084052fc25d8f49be145ede5 ""
+  "pitch.aux" 1796232557.87496 3633 96ac3ff3c12728cf3625c4c0e3953a0c "lualatex"
+  "pitch.nav" 1796232557.87571 1574 f5abf7444d939a8c2cd188b6df8c9c87 "lualatex"
+  "pitch.out" 1796232554.18349 0 d41d8cd98f00b204e9800998ecf8427e "lualatex"
+  "pitch.tex" 1796232513.68856 25557 19feb8c0c4e55ec80685ca288345e7d3 ""
   "team.json" 1796225911.88467 1857 527f20ae506963db82d4ba5ec0173b51 ""
   "team.lua" 1796223612.38471 2854 abf04a3f21584f9bd0db1f26ae2dfd6f ""
   (generated)

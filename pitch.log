@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.11.9)  2 DEC 2026 14:25
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.11.9)  2 DEC 2026 14:29
  restricted system commands enabled.
 **pitch.tex
 (./pitch.tex
@@ -1213,7 +1213,7 @@ File: figures/problem/candidates_map.pdf Graphic file (type pdf)
 <use figures/problem/candidates_map.pdf>
 Package luatex.def Info: figures/problem/candidates_map.pdf  used on input line
  274.
-(luatex.def)             Requested size: 215.64275pt x 113.07748pt.
+(luatex.def)             Requested size: 256.33263pt x 134.418pt.
 LaTeX Font Info:    Trying to load font information for U+msa on input line 274
 .
  (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
@@ -1225,6 +1225,10 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 274
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
+Overfull \hbox (0.6967pt too wide) in paragraph at lines 274--274
+[][]  
+ []
+
 <figures/band.jpg, id=33, 1927.2pt x 161.60374pt>
 File: figures/band.jpg Graphic file (type jpg)
 <use figures/band.jpg>
@@ -1250,21 +1254,21 @@ File: figures/logo-cern-oqi.png Graphic file (type png)
 <use figures/logo-cern-oqi.png>
 Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 274.
 (luatex.def)             Requested size: 80.15369pt x 22.1931pt.
- [2
+[2
 
 <./figures/band.jpg><./figures/problem/candidates_map.pdf>]
-<figures/problem/risk_own_map.pdf, id=109, 578.16pt x 303.18146pt>
+<figures/problem/risk_own_map.pdf, id=109, 578.16pt x 368.30933pt>
 File: figures/problem/risk_own_map.pdf Graphic file (type pdf)
 <use figures/problem/risk_own_map.pdf>
 Package luatex.def Info: figures/problem/risk_own_map.pdf  used on input line 2
 95.
-(luatex.def)             Requested size: 199.37051pt x 104.54681pt.
-<figures/problem/risk_shared_map.pdf, id=110, 578.16pt x 303.18146pt>
+(luatex.def)             Requested size: 199.37051pt x 127.00504pt.
+<figures/problem/risk_shared_map.pdf, id=110, 578.16pt x 368.30933pt>
 File: figures/problem/risk_shared_map.pdf Graphic file (type pdf)
 <use figures/problem/risk_shared_map.pdf>
 Package luatex.def Info: figures/problem/risk_shared_map.pdf  used on input lin
 e 295.
-(luatex.def)             Requested size: 199.37051pt x 104.54681pt.
+(luatex.def)             Requested size: 199.37051pt x 127.00504pt.
 File: figures/band.jpg Graphic file (type jpg)
 <use figures/band.jpg>
 Package luatex.def Info: figures/band.jpg  used on input line 295.
@@ -1292,7 +1296,7 @@ Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 295.
  [3
 
 <./figures/problem/risk_own_map.pdf><./figures/problem/risk_shared_map.pdf>]
-<figures/results/shortfall_coocurrence.png, id=212, 1722.435pt x 1457.445pt>
+<figures/results/shortfall_coocurrence.png, id=204, 1722.435pt x 1457.445pt>
 File: figures/results/shortfall_coocurrence.png Graphic file (type png)
 <use figures/results/shortfall_coocurrence.png>
 Package luatex.def Info: figures/results/shortfall_coocurrence.png  used on inp
@@ -1325,7 +1329,7 @@ Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 323.
  [4
 
 <./figures/results/shortfall_coocurrence.png>]
-<figures/results/pipeline_slide.png, id=220, 791.3565pt x 290.7225pt>
+<figures/results/pipeline_slide.png, id=212, 791.3565pt x 290.7225pt>
 File: figures/results/pipeline_slide.png Graphic file (type png)
 <use figures/results/pipeline_slide.png>
 Package luatex.def Info: figures/results/pipeline_slide.png  used on input line
@@ -1358,7 +1362,7 @@ Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 334.
  [5
 
 <./figures/results/pipeline_slide.png>]
-<figures/results/qubits_qadmm.pdf, id=227, 375.804pt x 260.172pt>
+<figures/results/qubits_qadmm.pdf, id=219, 375.804pt x 260.172pt>
 File: figures/results/qubits_qadmm.pdf Graphic file (type pdf)
 <use figures/results/qubits_qadmm.pdf>
 Package luatex.def Info: figures/results/qubits_qadmm.pdf  used on input line 3
@@ -1388,10 +1392,11 @@ File: figures/logo-cern-oqi.png Graphic file (type png)
 <use figures/logo-cern-oqi.png>
 Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 355.
 (luatex.def)             Requested size: 80.15369pt x 22.1931pt.
- [6
+
+[6
 
 <./figures/results/qubits_qadmm.pdf>]
-<figures/results/portfolio_map_232.pdf, id=280, 679.338pt x 327.73712pt>
+<figures/results/portfolio_map_232.pdf, id=272, 679.338pt x 327.73712pt>
 File: figures/results/portfolio_map_232.pdf Graphic file (type pdf)
 <use figures/results/portfolio_map_232.pdf>
 Package luatex.def Info: figures/results/portfolio_map_232.pdf  used on input l
@@ -1428,7 +1433,7 @@ Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 367.
 [7
 
 <./figures/results/portfolio_map_232.pdf>]
-<figures/results/results_232.pdf, id=365, 549.252pt x 195.129pt>
+<figures/results/results_232.pdf, id=357, 549.252pt x 195.129pt>
 File: figures/results/results_232.pdf Graphic file (type pdf)
 <use figures/results/results_232.pdf>
 Package luatex.def Info: figures/results/results_232.pdf  used on input line 39
@@ -1461,7 +1466,7 @@ Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 390.
  [8
 
 <./figures/results/results_232.pdf>]
-<figures/results/q-admm-runtime_scaling.png, id=473, 1150.2975pt x 835.12pt>
+<figures/results/q-admm-runtime_scaling.png, id=465, 1150.2975pt x 835.12pt>
 File: figures/results/q-admm-runtime_scaling.png Graphic file (type png)
 <use figures/results/q-admm-runtime_scaling.png>
 Package luatex.def Info: figures/results/q-admm-runtime_scaling.png  used on in
@@ -1525,7 +1530,7 @@ Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 436.
  [10
 
 ]
-<figures/sdg/school_meal.jpg, id=486, 1927.2pt x 1284.8pt>
+<figures/sdg/school_meal.jpg, id=478, 1927.2pt x 1284.8pt>
 File: figures/sdg/school_meal.jpg Graphic file (type jpg)
 <use figures/sdg/school_meal.jpg>
 Package luatex.def Info: figures/sdg/school_meal.jpg  used on input line 460.
@@ -1557,7 +1562,7 @@ Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 460.
  [11
 
 <./figures/sdg/school_meal.jpg>]
-<figures/brazil_scalability.png, id=493, 212.4738pt x 192.9609pt>
+<figures/brazil_scalability.png, id=485, 212.4738pt x 192.9609pt>
 File: figures/brazil_scalability.png Graphic file (type png)
 <use figures/brazil_scalability.png>
 Package luatex.def Info: figures/brazil_scalability.png  used on input line 478
@@ -1617,44 +1622,44 @@ Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 509.
  [13
 
 ]
-<figures/team/nara_avila.jpg, id=505, 1085.05376pt x 1223.57124pt>
+<figures/team/nara_avila.jpg, id=497, 1085.05376pt x 1223.57124pt>
 File: figures/team/nara_avila.jpg Graphic file (type jpg)
 <use figures/team/nara_avila.jpg>
 Package luatex.def Info: figures/team/nara_avila.jpg  used on input line 1.
 (luatex.def)             Requested size: 35.31514pt x 39.83368pt.
-<figures/team/ernesto_lana.png, id=506, 466.74374pt x 463.7325pt>
+<figures/team/ernesto_lana.png, id=498, 466.74374pt x 463.7325pt>
 File: figures/team/ernesto_lana.png Graphic file (type png)
 <use figures/team/ernesto_lana.png>
 Package luatex.def Info: figures/team/ernesto_lana.png  used on input line 2.
 (luatex.def)             Requested size: 40.08932pt x 39.83368pt.
-<figures/team/andre_obregon.png, id=507, 667.49374pt x 868.24374pt>
+<figures/team/andre_obregon.png, id=499, 667.49374pt x 868.24374pt>
 File: figures/team/andre_obregon.png Graphic file (type png)
 <use figures/team/andre_obregon.png>
 Package luatex.def Info: figures/team/andre_obregon.png  used on input line 3.
 (luatex.def)             Requested size: 30.61647pt x 39.83368pt.
-<figures/team/cassiana_lucas.png, id=508, 666.49pt x 793.96625pt>
+<figures/team/cassiana_lucas.png, id=500, 666.49pt x 793.96625pt>
 File: figures/team/cassiana_lucas.png Graphic file (type png)
 <use figures/team/cassiana_lucas.png>
 Package luatex.def Info: figures/team/cassiana_lucas.png  used on input line 4.
 
 (luatex.def)             Requested size: 33.42815pt x 39.83368pt.
-<figures/team/luciana_dias.png, id=509, 463.7325pt x 451.6875pt>
+<figures/team/luciana_dias.png, id=501, 463.7325pt x 451.6875pt>
 File: figures/team/luciana_dias.png Graphic file (type png)
 <use figures/team/luciana_dias.png>
 Package luatex.def Info: figures/team/luciana_dias.png  used on input line 5.
 (luatex.def)             Requested size: 40.89207pt x 39.83368pt.
-<figures/team/ronaldo_navarro.png, id=510, 881.2925pt x 888.31876pt>
+<figures/team/ronaldo_navarro.png, id=502, 881.2925pt x 888.31876pt>
 File: figures/team/ronaldo_navarro.png Graphic file (type png)
 <use figures/team/ronaldo_navarro.png>
 Package luatex.def Info: figures/team/ronaldo_navarro.png  used on input line 6
 .
 (luatex.def)             Requested size: 39.50853pt x 39.83368pt.
-<figures/team/abel_alejos.png, id=511, 622.325pt x 775.89874pt>
+<figures/team/abel_alejos.png, id=503, 622.325pt x 775.89874pt>
 File: figures/team/abel_alejos.png Graphic file (type png)
 <use figures/team/abel_alejos.png>
 Package luatex.def Info: figures/team/abel_alejos.png  used on input line 7.
 (luatex.def)             Requested size: 31.94421pt x 39.83368pt.
-<figures/team/evandro_rosa.png, id=512, 672.5125pt x 674.52pt>
+<figures/team/evandro_rosa.png, id=504, 672.5125pt x 674.52pt>
 File: figures/team/evandro_rosa.png Graphic file (type png)
 <use figures/team/evandro_rosa.png>
 Package luatex.def Info: figures/team/evandro_rosa.png  used on input line 8.
@@ -1689,7 +1694,7 @@ Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 520.
 andre_obregon.png><./figures/team/cassiana_lucas.png><./figures/team/luciana_dia
 s.png><./figures/team/ronaldo_navarro.png><./figures/team/abel_alejos.png><./fig
 ures/team/evandro_rosa.png>]
-<figures/qrcode/qrcode.png, id=525, 192.72pt x 191.71625pt>
+<figures/qrcode/qrcode.png, id=517, 192.72pt x 191.71625pt>
 File: figures/qrcode/qrcode.png Graphic file (type png)
 <use figures/qrcode/qrcode.png>
 Package luatex.def Info: figures/qrcode/qrcode.png  used on input line 539.
@@ -1756,9 +1761,9 @@ st/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/
 fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fon
 ts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/
 type1/public/amsfonts/symbols/msam10.pfb>
-Output written on pitch.pdf (15 pages, 27022428 bytes).
+Output written on pitch.pdf (15 pages, 27007271 bytes).
 
-PDF statistics: 607 PDF objects out of 1000 (max. 8388607)
+PDF statistics: 599 PDF objects out of 1000 (max. 8388607)
  210 compressed objects within 3 object streams
  31 named destinations out of 1000 (max. 1048576)
  16 words of extra memory for PDF output out of 10000 (max. 100000000)
