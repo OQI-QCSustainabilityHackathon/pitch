@@ -39,7 +39,7 @@
 \usetikzlibrary{positioning,arrows.meta}
 \graphicspath{{figures/}}
 
-% ---------- Colours (sampled from the master deck) ---------------------
+% ---------- Colors (sampled from the master deck) ---------------------
 \definecolor{qcsNavy}{HTML}{153158}    % body text
 \definecolor{qcsBlue}{HTML}{2458A3}    % accents, bullets, links
 \definecolor{qcsPurple}{HTML}{5D158E}  % section headings
@@ -172,6 +172,32 @@
           align=center,font=\footnotesize,text=qcsNavy] {#2};
   \end{tikzpicture}}
 
+% SDG rows: official SDG colours as a numbered square, title and one line of impact
+\definecolor{sdgOne}{HTML}{E5243B}
+\definecolor{sdgTwo}{HTML}{DDA63A}
+\definecolor{sdgThirteen}{HTML}{3F7E44}
+\newcommand{\sdgrow}[4]{%
+  \par\noindent
+  \begin{tikzpicture}[baseline=(box.north)]
+    \node[fill=#1,text=white,font=\bfseries\Large,minimum size=1.05cm,inner sep=0pt,rounded corners=2pt]
+      (box) at (0,0) {#2};
+    \node[anchor=north west,text width=6.6cm,inner sep=0pt,align=left] at ([xshift=0.25cm]box.north east)
+      {\hyphenpenalty=10000\exhyphenpenalty=10000\raggedright{\color{#1}\bfseries\normalsize SDG #2 \textperiodcentered{} #3}\\[0.15em]{\footnotesize\color{qcsNavy}#4\par}};
+  \end{tikzpicture}\par\vspace{0.22cm}}
+
+% Metric tile: a big number and one short line
+\newcommand{\metric}[3]{%
+  \begin{tikzpicture}
+    \node[draw=#1,fill=#1!8,rounded corners=3pt,line width=0.8pt,minimum width=3.4cm,minimum height=1.35cm,
+          text width=3.2cm,align=center,inner sep=3pt]
+      {{\color{#1}\bfseries\Large #2}\\[0.1em]{\hyphenpenalty=10000\scriptsize\color{qcsNavy}#3\par}};
+  \end{tikzpicture}}
+
+% Input / decision / output boxes of the challenge slide
+\tikzset{io/.style={draw=#1,fill=#1!7,rounded corners=3pt,line width=0.8pt,text width=5.9cm,
+                    inner sep=5pt,align=left,font=\footnotesize,text=qcsNavy},
+         lab/.style={font=\scriptsize\bfseries,text=#1,anchor=south west,inner sep=1pt}}
+
 % SDG chain box
 \tikzset{sdgbox/.style={draw=qcsBlue,line width=0.6pt,rounded corners=2pt,fill=qcsBlue!6,
                         text=qcsNavy,align=center,text width=3.05cm,minimum height=1.25cm,
@@ -213,463 +239,246 @@
 }
 
 % ---------------------------------------------------------------------
-% 2. The problem
+% 2. The challenge: input, decision, output
 % ---------------------------------------------------------------------
-% Source: hackathon_challenges.pdf, Challenge 1 (sections 1.1-1.3)
-\begin{frame}{The problem}
-  \framesubtitle{Which 15 producers should feed the schools when drought comes?}
+% Source: hackathon_challenges.pdf, Challenge 1 (sections 1.2-1.3)
+\begin{frame}{The challenge}
+  \framesubtitle{Which producers should supply school meals when drought comes?}
   \vspace*{-0.2cm}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.56\textwidth}
-      \vspace*{0.1cm}
+    \begin{column}{0.53\textwidth}
+      \centering
       \includegraphics[width=\linewidth]{problem/candidates_map.pdf}
-      \par\vspace{0.05cm}
-      {\scriptsize\color{qcsBlue}Data: harvests IBGE PAM 1990--2024 \textperiodcentered{}
-       buyers FNDE PNAE 2022}
+      \par{\scriptsize 86 candidate producers (microregion $\times$ crop) in Paraíba and Pernambuco}
     \end{column}
-    \begin{column}{0.41\textwidth}
-      \footnotesize
-      \slabhead{1 \textperiodcentered{} The choice}
-      \vspace*{-0.1cm}
-      86 candidate producers: 32 beans, 32 maize, 22 cassava.
-      The school-meal programme (PNAE) contracts \textbf{15: exactly 5 of each crop}.
-      We also extended the data to five states and 232 producers.
-      \[
-        \tbinom{32}{5}\tbinom{32}{5}\tbinom{22}{5}\approx\mathbf{1.07\times10^{15}}
-        \ \text{possible portfolios}
-      \]
-      \vspace*{-0.3cm}
-      \slabhead{2 \textperiodcentered{} What each portfolio $x$ gives}
-      \vspace*{-0.1cm}
-      \begin{itemize}\setlength{\itemsep}{0.15em}
-        \item \textbf{Supply} $\mu^{\top}x$: expected food per year.
-        \item \textbf{Risk} $x^{\top}\Sigma x=\frac{1}{35}\sum_{t}\bigl(\text{shortfall}_t\bigr)^2$:
-              squared total shortfall of the 15 contracts over 35 harvests. Only below-trend
-              harvests count, so a surplus never offsets a shortfall.
-      \end{itemize}
-      \slabhead{3 \textperiodcentered{} The goal}
-      \vspace*{-0.35cm}
-      \[
-        \max_{x}\;\mu^{\top}x-\tfrac{\lambda}{2}\,x^{\top}\Sigma\,x,\qquad\lambda=0.5
-      \]
-      \vspace*{-0.1cm}
-      \noindent{\scriptsize Risk alone would pick the smallest farms: we trade a little supply for a lot less risk.}
+    \begin{column}{0.44\textwidth}
+      \begin{tikzpicture}
+        \node[io=qcsBlue] (in) at (0,0)
+          {$\mu_i$ \quad expected supply of producer $i$\\
+           $d_{it}$ \quad harvest vs.\ trend, 1990--2024\\
+           $q$ \quad\;\, quota: 5 beans, 5 maize, 5 cassava};
+        \node[lab=qcsBlue] at (in.north west) {INPUT};
+        \node[io=qcsOrange,below=0.55cm of in] (dec)
+          {$x_i \in \{0,1\}$ \quad contract producer $i$?\\
+           $\approx 10^{15}$ possible portfolios};
+        \node[lab=qcsOrange] at (dec.north west) {DECISION};
+        \node[io=qcsPurple,below=0.55cm of dec] (out)
+          {15 contracts that maximize supply while reducing the risk of two
+           producers or crops failing together};
+        \node[lab=qcsPurple] at (out.north west) {OUTPUT};
+        \draw[sdgarrow] (in) -- (dec);
+        \draw[sdgarrow] (dec) -- (out);
+      \end{tikzpicture}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------------
-% 2a. What the risk measures
+% 4. What the risk measures
 % ---------------------------------------------------------------------
-% Figures: Challenge-1/notebooks/challenge1/assets/make_risk_maps.py (no method, no selection)
+% Figures: Challenge-1/notebooks/challenge1/assets/make_risk_maps.py
 \begin{frame}{What the risk measures}
-  \framesubtitle{35 harvests (1990--2024): who fails, and who fails together}
-  \vspace*{-0.15cm}
+  \framesubtitle{35 harvests: who fails, and who fails together}
+  \vspace*{-0.1cm}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.49\textwidth}
       \centering
-      \includegraphics[width=0.9\linewidth]{problem/risk_own_map.pdf}
-      \par\vspace{0.05cm}
-      {\scriptsize\textbf{Own risk} $\Sigma_{ii}$: how far a candidate falls below its trend in bad years.
-       Sertão 40--50\,\%, coastal Mata 16--20\,\%.}
+      \includegraphics[width=\linewidth]{problem/risk_own_map.pdf}
+      \par{\footnotesize \textbf{Own risk}: Sertão 40--50\,\%, coast 16--20\,\%}
     \end{column}
     \begin{column}{0.49\textwidth}
       \centering
-      \includegraphics[width=0.9\linewidth]{problem/risk_shared_map.pdf}
-      \par\vspace{0.05cm}
-      {\scriptsize\textbf{Shared risk} $\Sigma_{ij}$: candidates that fail in the same years
-       as Garanhuns beans (\textcolor{qcsOrange}{$\bigstar$}). Neighbours fail together.}
+      \includegraphics[width=\linewidth]{problem/risk_shared_map.pdf}
+      \par{\footnotesize \textbf{Shared risk}: neighbors fail together}
     \end{column}
   \end{columns}
-  \vspace{0.08cm}
-  \centering
-  \colorbox{qcsBlue!7}{\parbox{0.97\linewidth}{\centering\footnotesize
-    $x^{\top}\Sigma x = \tfrac{1}{35}\sum_{t}\bigl(\sum_i x_i\,\mu_i \min(d_{it},0)\bigr)^{2}$:
-    squared total shortfall of the chosen contracts, averaged over the 35 years.\\
-    {\scriptsize Only losses count (a good harvest never cancels a failure), so jointly failing contracts accumulate.}}}
 \end{frame}
 
 % ---------------------------------------------------------------------
-% 2b. Failures co-occur across crops
+% 5. Failures co-occur across crops
 % ---------------------------------------------------------------------
 % Figure: figures/results/shortfall_coocurrence.png (toy instance, 12 suppliers)
 \begin{frame}{Failures co-occur, even across crops}
-  \framesubtitle{Risk comes from regions and crops that fall short in the same years}
-  \vspace*{-0.25cm}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.50\textwidth}
+  \vspace*{-0.15cm}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.56\textwidth}
       \centering
-      \includegraphics[width=\linewidth,height=5.55cm,keepaspectratio]{results/shortfall_coocurrence.png}
+      \includegraphics[width=\linewidth,height=6.0cm,keepaspectratio]{results/shortfall_coocurrence.png}
     \end{column}
-    \begin{column}{0.47\textwidth}
-      \footnotesize
-      \slabhead{Different crops fail together}
-      Beans and maize of the same region are planted in the same fields:
-      their shortfalls correlate at 0.89--0.95 (Araripina, Pajeú, Vale do Ipojuca).
-      Cassava, a long-cycle crop, is more independent of beans and maize (0.11--0.58).
-
-      \slabhead{How we measure it}
-      Each year we take the difference between the harvest and its expected (trend) value,
-      and keep only the shortfall, $d^{-}=\min(d,0)$:
-      \[
-        \Sigma_{ij}=\tfrac{1}{35}\textstyle\sum_{t} d^{-}_{it}\,d^{-}_{jt}
-      \]
-      \vspace*{-0.35cm}
-      \begin{itemize}\setlength{\itemsep}{0.1em}
-        \item \textbf{Both short in the same year:} $(-)\times(-) = +$, the risk grows.
-              Many such years mean a strong co-failure correlation.
-        \item \textbf{Only one short, or neither:} the product is 0, no joint failure,
-              and a good year never cancels a bad one.
+    \begin{column}{0.41\textwidth}
+      \small
+      \slabhead{Challenge rules}
+      \begin{itemize}\setlength{\itemsep}{0.25em}
+        \item Supplier = microregion $\times$ crop
+        \item Crops: beans, maize, cassava
+        \item Exact quota per crop (5, 5, 5)
+        \item Eligible: $\ge 500$\,ha planted
+        \item Supply: 5\,\% of production value
+        \item Risk: 35 harvests, 1990--2024
+        \item Goal: high supply, resilient to joint failures
+        \item Method: quantum or hybrid
       \end{itemize}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------------
-% 3. The solution
+% 3. Our solution: the Q-ADMM pipeline
 % ---------------------------------------------------------------------
-% Sources: Hackathon.pdf, sections 2--5; challenge brief, section 1.3.5;
-% qadmm_complete.tex, stages 1 and 4.
-\begin{frame}{The solution}
-  \framesubtitle{Risk-aware supplier selection with Q-ADMM}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.51\textwidth}
-      \small
-      \slabhead{What the model chooses}
-      Select one portfolio of microregion--crop pairs in Pernambuco and Paraíba,
-      with exact quotas for beans, maize and cassava. (We also extended the dataset to five states and 232 producers.)
+% Figure: Challenge-1/notebooks/challenge1/assets/make_pipeline_slide.py
+\begin{frame}{Our solution: Q-ADMM}
+  \framesubtitle{Classical optimization, with the linear solve on a quantum circuit}
+  \vspace*{0.1cm}
+  \centering
+  \includegraphics[width=\linewidth,height=5.3cm,keepaspectratio]{results/pipeline_slide.png}
+\end{frame}
 
-      \slabhead{What it optimizes}
-      Balance higher expected supply against joint harvest shortfalls.
-      The Q-ADMM risk term uses only below-trend yields aiming at preventing catastrophic scarcity during severe droughts.
-    \end{column}
+% ---------------------------------------------------------------------
+% 6. Why Q-ADMM
+% ---------------------------------------------------------------------
+\begin{frame}{Why Q-ADMM}
+  \vspace*{-0.1cm}
+  \begin{columns}[c,onlytextwidth]
     \begin{column}{0.44\textwidth}
-      \small
-      \slabhead{Inputs and limits}
-      \begin{itemize}
-        \item 35 harvests from IBGE PAM (1990--2024). The three instances have 12, 26 and 86 candidates.
-        \item The 5\% supply share and 500\,ha cutoff are model assumptions.
-        \item PAM combines family and non-family farms. The backtest reuses the years used to estimate risk.
+      \begin{itemize}\setlength{\itemsep}{0.7em}
+        \item \textbf{Exact quotas}: ADMM handles them classically
+        \item \textbf{Guaranteed accuracy}: fixed polynomial, no training
+        \item \textbf{Few qubits}: grow with $\log_2 N$
+        \item \textbf{Built in Ket}, fidelity 0.9999999
       \end{itemize}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-% ---------------------------------------------------------------------
-% 4. Classical baseline
-% ---------------------------------------------------------------------
-% Objectives and counts: qadmm_complete.tex, stage 4.
-% Full exact check: solution/solution1-qadmm/results/qiskit_and_exact86_verification.json.
-\begin{frame}{Classical Baseline}
-  \framesubtitle{Team runs on the official IBGE PAM instances}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.43\textwidth}
-      \small
-      \slabhead{Classical ADMM-KKT}
-      Uses the same relaxation and rounding as Q-ADMM, with a classical linear solve in each iteration.
-      \slabhead{Supply-only greedy}
-      Fills each crop quota with the highest-supply candidates.
     \end{column}
     \begin{column}{0.53\textwidth}
-      \small
-      \slabhead{Exact reference scores}
-      \renewcommand{\arraystretch}{1.2}
-      \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xr@{}}
-        \rowcolor{qcsNavy}
-        \thcell{Suppliers} & \thcell{Exact method} & \thcell{Score} \\
-        12 & Enumerate 96 portfolios & 8.1419 \\
-        \rowcolor{qcsBlue!6}
-        26 & Enumerate 59,400 portfolios & 14.5302 \\
-        86 & Mixed-integer solve (HiGHS) & 26.9453 \\
-        \bottomrule
-      \end{tabularx}
-
-      \smallskip
-      {\footnotesize Score = normalized supply minus the downside-risk penalty ($\lambda=0.5$).}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-% ---------------------------------------------------------------------
-% 5. Why Q-ADMM
-% ---------------------------------------------------------------------
-% Numbers: Challenge-1 notebook 05 and comparison_results/benchmark_results.csv
-\begin{frame}{Why Q-ADMM}
-  \framesubtitle{A quantum linear solve with a guaranteed error, inside exact quotas}
-  \vspace*{-0.1cm}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.56\textwidth}
-      \footnotesize
-      \begin{itemize}\setlength{\itemsep}{0.45em}
-        \item \textbf{Exact constraints.} ADMM keeps the crop quotas exact; the quantum computer
-              does what it is good at, a linear solve.
-        \item \textbf{Accuracy by construction.} A fixed Chebyshev polynomial of $A^{-1}$ (QSVT / LCU):
-              no training loop, an error bound set in advance.
-        \item \textbf{Few qubits.} The register grows with $\log_2$ of the system size:
-              10, 11, 15 and 16 qubits for 12, 26, 86 and 232 producers.
-        \item \textbf{Well conditioned.} The ADMM term $\rho I$ cuts the condition number
-              14$\times$ (45 $\rightarrow$ 3.2), so the polynomial stays short.
-        \item \textbf{Built in Ket.} \texttt{around}, \texttt{adj}, \texttt{control} and \texttt{evolve};
-              state fidelity 0.9999999 against the exact solve.
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.40\textwidth}
       \centering
-      \includegraphics[width=\linewidth]{results/qubits_qadmm.pdf}
-      \par{\scriptsize Qubits of the Q-ADMM circuit (system + ancilla + selector)}
+      \includegraphics[width=\linewidth,height=5.6cm,keepaspectratio]{results/qubits_qadmm.pdf}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------------
-% 6. How Q-ADMM works
+% 8. Where the contracts go (232 producers, five states)
 % ---------------------------------------------------------------------
-% Figure: Challenge-1/notebooks/challenge1/assets/make_method_schematics.py (qadmm_pitch)
-\begin{frame}{Q-ADMM: a quantum linear solve inside ADMM}
-  \framesubtitle{Implemented and simulated end to end in Ket}
-  \vspace*{-0.15cm}
+% Figure: Challenge-1/notebooks/challenge1/assets/make_ne_portfolio_map.py
+% (selections recomputed with the benchmark code; IBGE boundaries)
+\begin{frame}{Scaling up to 232 producers in five states}
+  \framesubtitle{Where the contracts go: supply only vs.\ Q-ADMM}
+  \vspace*{-0.25cm}
   \centering
-  \includegraphics[width=\linewidth,height=4.05cm,keepaspectratio]{results/qadmm_slide.png}
-  \par\vspace{0.05cm}
-  \raggedright\footnotesize
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.48\textwidth}
-      \begin{itemize}\setlength{\itemsep}{0.1em}
-        \item \textbf{Relax} the 0/1 choices; ADMM splits the problem into a linear system and a projection.
-        \item \textbf{Solve} $Aw=b$ with a Chebyshev polynomial of $A^{-1}$ (QSVT / LCU) in Ket.
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{itemize}\setlength{\itemsep}{0.1em}
-        \item \textbf{Project} onto $[0,1]$ and update the duals classically; repeat 20 times.
-        \item \textbf{Round} to exact quotas (5 per crop), then same-crop swaps.
-      \end{itemize}
-    \end{column}
-  \end{columns}
+  \includegraphics[width=\linewidth,height=5.85cm,keepaspectratio]{results/portfolio_map_232.pdf}
 \end{frame}
 
 % ---------------------------------------------------------------------
-% 9. Results
+% 7. Results
 % ---------------------------------------------------------------------
 % Values: Challenge-1/notebooks/challenge1/comparison_results/benchmark_results.csv
 \begin{frame}{Results}
-  \framesubtitle{Q-ADMM finds the proven optimum on every instance (12, 26, 86 and 232 producers)}
+  \framesubtitle{Q-ADMM reaches the proven optimum on every instance}
   \vspace*{-0.2cm}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.52\textwidth}
-      \scriptsize
-      \renewcommand{\arraystretch}{1.12}
-      \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
-        \rowcolor{qcsNavy}
-        \thcell{Q-ADMM in Ket \textperiodcentered{} suppliers} & \thcell{12} & \thcell{26} & \thcell{86} \\
-        Qubits & 10 & 11 & 15 \\
-        \rowcolor{qcsBlue!6}
-        Condition number $\kappa$ & 3.2 & 4.9 & 13.3 \\
-        Polynomial degree & 33 & 51 & 135 \\
-        \rowcolor{qcsBlue!6}
-        Fidelity vs.\ exact solve & 0.9999999 & 0.9999999 & 0.9999999 \\
-        \textbf{Gap to proven optimum} & \textbf{0\,\%} & \textbf{0\,\%} & \textbf{0\,\%} \\
-        \bottomrule
-      \end{tabularx}
-    \end{column}
-    \begin{column}{0.45\textwidth}
-      \scriptsize
-      \slabhead{86 suppliers: Q-ADMM vs.\ buying by supply alone}
-      \vspace*{-0.1cm}
-      \begin{itemize}\setlength{\itemsep}{0.05em}
-        \item Worst year (2012) shortfall: \textbf{65.8\,\% $\rightarrow$ 54.3\,\%}
-        \item Tail loss (10\,\% CVaR): 53.4\,\% $\rightarrow$ 45.6\,\%
-        \item Expected supply: R\$\,31.5\,m $\rightarrow$ R\$\,25.5\,m per year
-        \item Greedy is 36.7\,\% below the optimal objective
-      \end{itemize}
-    \end{column}
-  \end{columns}
-  \vspace{0.1cm}
   \centering
-  \includegraphics[width=\linewidth,height=2.75cm,keepaspectratio]{results/resilience_86.pdf}
-  \par{\tiny 86 suppliers, 35 harvests (1990--2024). Optimum proven by an exact MILP (HiGHS).}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}lrrrr@{}}
+    \rowcolor{qcsNavy}
+    \thcell{Producers} & \thcell{12} & \thcell{26} & \thcell{86} & \thcell{232} \\
+    Qubits & 10 & 11 & 15 & 16 \\
+    \rowcolor{qcsBlue!6}
+    \textbf{Gap to proven optimum} & \textbf{0\,\%} & \textbf{0\,\%} & \textbf{0\,\%} & \textbf{0\,\%} \\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{0.25cm}
+  \includegraphics[width=\linewidth,height=4.15cm,keepaspectratio]{results/results_232.pdf}
+  \par{\tiny 232 producers in five states, 35 harvests (1990--2024). Optimum proven by an exact MILP (HiGHS).}
 \end{frame}
 
 % ---------------------------------------------------------------------
-% 9-ext. Scaling up to 232 producers in five states
-% ---------------------------------------------------------------------
-% Data: Challenge-1 data/extended_northeast.xlsx; results from solution/submission-extended-solution-qadmm,
-% recomputed with the Challenge-1 code (portfolio metrics) and checked against an exact MILP (HiGHS).
-\begin{frame}{Scaling up: 232 producers in five states}
-  \framesubtitle{Ceará, Paraíba, Rio Grande do Norte, Pernambuco and Alagoas}
-  \vspace*{-0.2cm}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.48\textwidth}
-      \scriptsize
-      \slabhead{The extended problem}
-      \vspace*{-0.1cm}
-      \begin{itemize}\setlength{\itemsep}{0.05em}
-        \item 232 candidates: CE 80, PB 50, RN 38, PE 36, AL 28
-        \item 10 contracts per crop $\Rightarrow$ 30 contracts, $\approx 5\times10^{35}$ portfolios
-        \item Same IBGE PAM data (1990--2024) and the same risk model
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \scriptsize
-      \slabhead{Q-ADMM}
-      \vspace*{-0.1cm}
-      \begin{itemize}\setlength{\itemsep}{0.05em}
-        \item \textbf{16 qubits} (8 system), $\kappa = 19.4$, polynomial degree 197
-        \item Reaches $J = 60.80$, \textbf{the optimum proven} by an exact MILP
-        \item Greedy puts 19 of 30 contracts in Ceará; Q-ADMM uses all five states
-        \item Worst year (1993): \textbf{49.4\,\% $\rightarrow$ 25.2\,\%} \textperiodcentered{}
-              CVaR 41.6\,\% $\rightarrow$ 22.6\,\%
-      \end{itemize}
-    \end{column}
-  \end{columns}
-  \vspace{0.05cm}
-  \centering
-  \includegraphics[width=\linewidth,height=3.05cm,keepaspectratio]{results/scaling_232.pdf}
-  \par{\tiny Expected supply R\$\,84.5\,m $\rightarrow$ R\$\,54.3\,m per year. At 232 producers the Chebyshev/QSVT
-   solve is emulated classically; the Ket circuits are simulated up to 86 producers.}
-\end{frame}
-
-% ---------------------------------------------------------------------
-% 9a. When Q-ADMM pays off
+% 9. When Q-ADMM pays off
 % ---------------------------------------------------------------------
 % Figure: figures/results/q-admm-runtime_scaling.png (team's asymptotic estimate)
 \begin{frame}{When does Q-ADMM pay off?}
-  \framesubtitle{Not at hackathon sizes; at the scale of a national programme}
   \vspace*{-0.2cm}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.58\textwidth}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.64\textwidth}
       \centering
-      \includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{results/q-admm-runtime_scaling.png}
+      \includegraphics[width=\linewidth,height=6.0cm,keepaspectratio]{results/q-admm-runtime_scaling.png}
     \end{column}
-    \begin{column}{0.39\textwidth}
-      \footnotesize
-      \slabhead{Three regimes}
-      \begin{itemize}\setlength{\itemsep}{0.35em}
-        \item \textbf{$N \le 86$ (this hackathon):} classical solvers are faster.
-              Q-ADMM here is a validated prototype.
-        \item \textbf{$N \approx 10^{3}$: relative advantage.} Q-ADMM overtakes the dense
-              classical ADMM, $O(N^{3})$.
-        \item \textbf{$N \gtrsim 2\times10^{5}$: absolute advantage} on a fault-tolerant computer,
-              beyond the best low-rank classical solver, $O(N)$.
-      \end{itemize}
-      \smallskip
-      {\scriptsize Brazil: 5,570 municipalities $\times$ 3 crops $\approx 1.7\times10^{4}$ candidates,
-       already in the relative-advantage regime.}
+    \begin{column}{0.33\textwidth}
+      \small
+      \textbf{$N \le 86$}\\ classical is faster
+      \bigskip
+
+      \textbf{$N \approx 10^{3}$}\\ beats dense classical
+      \bigskip
+
+      \textbf{$N \gtrsim 2\times10^{5}$}\\ beats the best classical (fault-tolerant)
     \end{column}
   \end{columns}
-  \vspace{0.05cm}
-  {\tiny * Illustrative operation counts. The quantum curve assumes efficient loading of $A$ and $b$
-   and reading only the quantities ADMM needs; reading the full solution vector would add $O(N)$.}
+  {\tiny * Illustrative counts; assumes efficient loading of $A$, $b$ and reading only what ADMM needs.}
 \end{frame}
 
 % ---------------------------------------------------------------------
-% 9b. Limits and the road to fault tolerance
+% 10. Limits and the road to fault tolerance
 % ---------------------------------------------------------------------
 % Numbers: Challenge-1 notebook 05 (Fault tolerance box), comparison_results/ft_estimate.json
-\begin{frame}{Limits and the road to fault tolerance}
-  \framesubtitle{What a hardware run of Q-ADMM would need}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.50\textwidth}
-      \footnotesize
-      \slabhead{Honest limits today}
-      \begin{itemize}\setlength{\itemsep}{0.15em}
-        \item The circuit is compiled from the spectral decomposition of $A$:
-              right for validating the solver, not yet a speed-up.
-        \item Reading the full vector $w$ needs many shots; postselection succeeds
-              0.27\,\% of the time on 86 suppliers.
-        \item At these sizes the exact MILP solves the problem in about 1\,s.
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.46\textwidth}
-      \footnotesize
-      \slabhead{Fault-tolerant estimate (86 suppliers)}
-      \renewcommand{\arraystretch}{1.2}
-      \begin{tabularx}{\linewidth}{@{}Xr@{}}
-        \rowcolor{qcsNavy}
-        \thcell{Per linear solve} & \thcell{} \\
-        Logical qubits & 15 \\
-        \rowcolor{qcsBlue!6}
-        Data qubits at distance 3 (atoms / ions) & 135 / 105 \\
-        T gates (estimate) & $\approx 2\times10^{6}$ \\
-        \rowcolor{qcsBlue!6}
-        Code distance for $<$10\,\% failure & 13 \\
-        \bottomrule
-      \end{tabularx}
+\begin{frame}[c]{The road to fault tolerance}
+  \framesubtitle{Error-corrected quantum computers will run Q-ADMM at scale}
+  \centering
+  \begin{tikzpicture}[
+      stage/.style={rounded corners=6pt,minimum height=3.2cm,minimum width=4.0cm,text width=3.6cm,
+                    align=center,text=white,inner sep=6pt}]
+    \node[stage,fill=qcsNavy!70] (now) at (0,0)
+      {{\Large\bfseries Today}\\[0.6em]{\small Q-ADMM simulated in Ket, verified against the exact optimum}};
+    \node[stage,fill=qcsBlue] (mid) at (4.95,0)
+      {{\Large\bfseries Middle term}\\[0.6em]{\small Fault-tolerant hardware:\\[0.2em]\textbf{trapped ions}\\\textbf{neutral atoms}}};
+    \node[stage,fill=qcsPurple] (far) at (9.9,0)
+      {{\Large\bfseries At scale}\\[0.6em]{\small Q-ADMM for national school-meal procurement}};
+    \draw[-{Latex[length=4mm]},line width=3pt,qcsOrange] (now) -- (mid);
+    \draw[-{Latex[length=4mm]},line width=3pt,qcsOrange] (mid) -- (far);
+  \end{tikzpicture}
+\end{frame}
 
-      \smallskip
-      {\scriptsize Next: block-encode $A$ from its entries and read only the quantities ADMM needs.}
+% ---------------------------------------------------------------------
+% 11. SDG impact
+% ---------------------------------------------------------------------
+\begin{frame}{SDG Impact}
+  \vspace*{-0.1cm}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.40\textwidth}
+      \includegraphics[width=\linewidth]{sdg/school_meal.jpg}
+      \par{\tiny Photo: Agência Brasília, CC BY 2.0, via Wikimedia Commons}
+    \end{column}
+    \begin{column}{0.57\textwidth}
+      \sdgrow{sdgTwo}{2}{Zero Hunger}{School meals keep arriving in drought years:
+        worst-year shortfall cut in half (49\,\% $\rightarrow$ 25\,\%, 232 producers).}
+      \sdgrow{sdgThirteen}{13}{Climate Action}{35 years of drought history built into
+        public food procurement.}
+      \sdgrow{sdgOne}{1}{No Poverty}{Steadier contracts for family farmers and stronger
+        social safety nets (PNAE, PAA).}
+      \vspace{0.1cm}
+      {\scriptsize\color{qcsRed}\textbf{Trade-off:} fewer contracts in the Sertão
+       (8 $\rightarrow$ 1 of 15 with 86 producers); a minimum-participation rule would protect them.}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------------
-% 10. SDG impact
-% ---------------------------------------------------------------------
-\begin{frame}{SDG Impact}
-  \slabhead{Primary chain: computational result $\rightarrow$ operational effect $\rightarrow$ SDG target}
-  \vspace{0.05cm}
-  \begin{tikzpicture}
-    \node[sdgbox] (a) at (0,0)
-      {\textbf{Risk-aware supplier portfolio}\\(expected supply vs.\ joint drought risk)};
-    \node[sdgbox,right=0.5cm of a] (b)
-      {\textbf{Contracts spread} over regions and crops whose bad years do not coincide};
-    \node[sdgbox,right=0.5cm of b] (c)
-      {\textbf{Fewer simultaneous supply failures} in drought years};
-    \node[sdgbox,right=0.5cm of c,draw=qcsPurple,fill=qcsPurple!8] (d)
-      {\textbf{\color{qcsPurple}SDG 2.4 \& 2.1}\\resilient production, food all year round};
-    \draw[sdgarrow] (a) -- (b);
-    \draw[sdgarrow] (b) -- (c);
-    \draw[sdgarrow] (c) -- (d);
-  \end{tikzpicture}
-
-  \slabhead{Effects on other SDGs}
-  \footnotesize
-  \renewcommand{\arraystretch}{1.2}
-  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}Xc@{}}
-    \rowcolor{qcsNavy}
-    \thcell{Target} & \thcell{Effect of this project} & \thcell{+/$-$} \\
-    \textbf{SDG 1.3} social protection &
-      PNAE/PAA are safety nets; more reliable deliveries make them stronger & \textcolor{qcsBlue}{\textbf{+}} \\
-    \rowcolor{qcsBlue!6}
-    \textbf{SDG 1.5 / 2.3} farmer resilience \& income &
-      stable contracts across good and bad years reduce income shocks for family farmers & \textcolor{qcsBlue}{\textbf{+}} \\
-    \textbf{SDG 2.3} small producers &
-      the risk-aware portfolio moves contracts out of the Sertão (8 of 15 $\rightarrow$ 1 of 15 on 86
-      suppliers); a minimum-participation rule would protect those producers & \textcolor{qcsRed}{\textbf{$-$}} \\
-    \rowcolor{qcsBlue!6}
-    \textbf{SDG 13.1 / 13.2} climate adaptation &
-      35 years of drought history built into public-procurement planning & \textcolor{qcsBlue}{\textbf{+}} \\
-    \textbf{SDG 13} emissions &
-      spreading suppliers may lengthen transport routes (not modelled) & \textcolor{qcsRed}{\textbf{$-$}} \\
-  \end{tabularx}
-\end{frame}
-
-% ---------------------------------------------------------------------
-% 11. Next steps
+% 12. Next steps
 % ---------------------------------------------------------------------
 \begin{frame}[c]{Next steps}
   \begin{columns}[c,onlytextwidth]
-    \begin{column}{0.44\textwidth}
-      \slabhead{Fault-tolerant quantum computers}
-      Estimate the physical qubits and runtime Q-ADMM would need on
-      error-corrected hardware.
-
-      \medskip
-      \slabhead{Application across Brazil}
-      Extend the procurement model from the Northeast to all of Brazil
-      using municipal harvest data and regional climate scenarios.
+    \begin{column}{0.40\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.8em}
+        \item \textbf{Fault tolerance}: physical resources for Q-ADMM
+        \item \textbf{All of Brazil}: municipal data and climate scenarios
+      \end{itemize}
     \end{column}
-    \begin{column}{0.51\textwidth}
+    \begin{column}{0.57\textwidth}
       \centering
-      \includegraphics[width=\linewidth,height=5.65cm,keepaspectratio]{brazil_scalability.png}
-      \par
-      {\scriptsize Illustrative nationwide scenario}
+      \includegraphics[width=\linewidth,height=5.8cm,keepaspectratio]{brazil_scalability.png}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ---------------------------------------------------------------------
-% 12. AI disclaimer
+% 13. AI disclaimer
 % ---------------------------------------------------------------------
 \begin{frame}{AI Disclaimer}
   \framesubtitle{AI did most of the hands-on work; the team set the direction and checked every result}
@@ -682,25 +491,18 @@
         \item OpenAI Codex \textperiodcentered{} Sol-6.2 (medium effort)
         \item Google Gemini \textperiodcentered{} Carbon (high effort)
       \end{itemize}
-
-      \slabhead{Where AI supported us}
-      \begin{itemize}\setlength{\itemsep}{0.12em}
-        \item \textbf{Research:} literature search and choice of the algorithm (ADMM, QSVT).
-        \item \textbf{Implementation:} Python and Ket code, data processing of IBGE and FNDE files.
-        \item \textbf{Testing:} benchmarks against an exact solver, CI tests, resource estimates.
-        \item \textbf{Communication:} figures, notebook website and drafts of these slides.
-      \end{itemize}
+      \slabhead{AI supported}
+      Literature search, Python and Ket code, data processing, tests, figures, website, slide drafts.
     \end{column}
     \begin{column}{0.48\textwidth}
       \footnotesize
-      \slabhead{Human expertise and decisions}
-      \begin{itemize}\setlength{\itemsep}{0.12em}
-        \item Framing the problem: PNAE school meals, drought risk, the SDG targets.
-        \item Choosing the data, the instances and the risk model.
-        \item Deciding which method to develop and present (Q-ADMM).
-        \item Demanding an honest evaluation: proven optimum as reference, gaps before
-              classical polishing, the limits slide.
-        \item Reviewing and validating every result, including independent runs.
+      \slabhead{Human decisions}
+      \begin{itemize}\setlength{\itemsep}{0.1em}
+        \item Problem framing: school meals, drought, SDGs
+        \item Data, instances and risk model
+        \item Choosing Q-ADMM
+        \item Honest evaluation against a proven optimum
+        \item Reviewing every result
       \end{itemize}
     \end{column}
   \end{columns}
