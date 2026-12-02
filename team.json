@@ -1,12 +1,12 @@
 {
   "team": {
-    "name": "Team name",
-    "challenge": "Challenge"
+    "name": "COMAN",
+    "challenge": "Challenge 1: Public food procurement"
   },
   "students": [
     {
       "name": "Nara Moraes",
-      "photo": "nara-moraes",
+      "photo": "nara_avila",
       "university": "USP - Universidade de São Paulo",
       "level": "Master student",
       "country": "Brazil",
@@ -14,7 +14,7 @@
     },
     {
       "name": "Ernesto Lana",
-      "photo": "ernesto",
+      "photo": "ernesto_lana",
       "university": "Forulus",
       "country": "Ecuador",
       "email": "e.p.lana@ieee.org"
@@ -29,7 +29,7 @@
     },
     {
       "name": "Cassiana Lucas",
-      "photo": "cassiana-lucas",
+      "photo": "cassiana_lucas",
       "university": "FURG - Universidade Federal do Rio Grande",
       "level": "Undergraduate",
       "country": "Brazil",
@@ -37,7 +37,7 @@
     },
     {
       "name": "Luciana Dias",
-      "photo": "luciana-dias",
+      "photo": "luciana_dias",
       "university": "CBPF",
       "level": "Master degree",
       "country": "Brazil",
@@ -53,7 +53,7 @@
     },
     {
       "name": "Abel Alejos",
-      "photo": "abel",
+      "photo": "abel_alejos",
       "university": "IFT-UNESP",
       "level": "PhD student",
       "country": "Perú",
@@ -62,8 +62,8 @@
   ],
   "mentors": [
     {
-      "name": "Mentor name",
-      "photo": "mentor",
+      "name": "Evandro Rosa",
+      "photo": "evandro_rosa",
       "company": "Company",
       "title": "Title",
       "country": "Country",

@@ -70,8 +70,10 @@
     {\includegraphics[height=0.80cm]{logo-venturus}};
   \node[anchor=west,inner sep=0pt] at ([xshift=11.83cm,yshift=-8.51cm]current page.north west)
     {\includegraphics[height=0.78cm]{logo-cern-oqi}};
-  \node[anchor=east,inner sep=0pt,text=qcsNavy,font=\sffamily\small\bfseries]
-    at ([xshift=-0.48cm,yshift=0.48cm]current page.south east) {\insertframenumber};}
+  \ifnum\insertframenumber>1
+    \node[anchor=east,inner sep=0pt,text=qcsNavy,font=\fontsize{8}{9}\selectfont\bfseries]
+      at ([xshift=-0.45cm,yshift=-8.50cm]current page.north east) {\insertframenumber};
+  \fi}
 
 % Content slides: gradient header band + round logo + footer line + sponsors
 \newcommand{\contentbackground}{%
@@ -118,13 +120,17 @@
 \newlength{\photow}  \setlength{\photow}{1.25cm}
 \newlength{\photoh}  \setlength{\photoh}{1.62cm}
 % draws the photo (or placeholder) with its top-left corner at the current origin
+% The photo fills the frame by height and is cropped at the sides (no stretching).
+\newcommand{\croppedphoto}[1]{%
+  \begin{scope}
+    \clip (0,0) rectangle (\photow,-\photoh);
+    \node[inner sep=0pt] at (0.5\photow,-0.5\photoh) {\includegraphics[height=\photoh]{#1}};
+  \end{scope}}
 \newcommand{\memberphoto}[1]{%
   \IfFileExists{figures/team/#1.jpg}
-    {\node[anchor=north west,inner sep=0pt] at (0,0)
-       {\includegraphics[width=\photow,height=\photoh]{team/#1.jpg}};}
+    {\croppedphoto{team/#1.jpg}}
     {\IfFileExists{figures/team/#1.png}
-      {\node[anchor=north west,inner sep=0pt] at (0,0)
-         {\includegraphics[width=\photow,height=\photoh]{team/#1.png}};}
+      {\croppedphoto{team/#1.png}}
       {\begin{scope}
          \clip (0,0) rectangle (\photow,-\photoh);
          \fill[qcsNavy!10] (0,0) rectangle (\photow,-\photoh);
@@ -189,8 +195,9 @@
     \node[anchor=west,align=left,text=white,inner sep=0pt,
           font=\playfont\bfseries\fontsize{25}{30}\selectfont]
       at ([xshift=1.15cm,yshift=-4.10cm]current page.north west) {\pitchtitle};
-    \node[anchor=west,text=white,inner sep=0pt,font=\aleofont\fontsize{14}{16}\selectfont]
-      at ([xshift=1.17cm,yshift=-6.05cm]current page.north west) {\pitchsubtitle};
+    \node[anchor=north west,align=left,text=white,inner sep=0pt,font=\aleofont\fontsize{14}{17}\selectfont]
+      at ([xshift=1.17cm,yshift=-5.55cm]current page.north west)
+      {\teamname\\{\fontsize{10}{12}\selectfont\teamchallenge}};  % from team.json
     % round workshop logo with white ring
     \fill[white] ([xshift=13.40cm,yshift=-5.05cm]current page.north west) circle (1.71cm);
     \node[inner sep=0pt] at ([xshift=13.40cm,yshift=-5.05cm]current page.north west)
@@ -204,45 +211,71 @@
 % ---------------------------------------------------------------------
 % Source: hackathon_challenges.pdf, Challenge 1 (sections 1.1-1.3)
 \begin{frame}{The problem}
-  \vspace*{-0.25cm}
+  \framesubtitle{Which 15 producers should feed the schools when drought comes?}
+  \vspace*{-0.2cm}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.54\textwidth}
+    \begin{column}{0.56\textwidth}
+      \vspace*{0.1cm}
+      \includegraphics[width=\linewidth]{problem/candidates_map.pdf}
+      \par\vspace{0.05cm}
+      {\scriptsize\color{qcsBlue}Data: harvests IBGE PAM 1990--2024 \textperiodcentered{}
+       buyers FNDE PNAE 2022}
+    \end{column}
+    \begin{column}{0.41\textwidth}
       \footnotesize
-      \slabhead{Big picture}
-      \begin{itemize}
-        \item Brazil's \textbf{PNAE} (school meals) and \textbf{PAA} (food acquisition) buy
-              staples directly from \textbf{family farmers} through public calls.
-        \item In the semi-arid Northeast (Pernambuco and Paraíba), \textbf{droughts hit many
-              regions at once}: harvests fail together, exactly when the programmes need them.
+      \slabhead{1 \textperiodcentered{} The choice}
+      \vspace*{-0.1cm}
+      86 candidate producers: 32 beans, 32 maize, 22 cassava.
+      The school-meal programme (PNAE) contracts \textbf{15: exactly 5 of each crop}.
+      \[
+        \tbinom{32}{5}\tbinom{32}{5}\tbinom{22}{5}\approx\mathbf{1.07\times10^{15}}
+        \ \text{possible portfolios}
+      \]
+      \vspace*{-0.3cm}
+      \slabhead{2 \textperiodcentered{} What each portfolio $x$ gives}
+      \vspace*{-0.1cm}
+      \begin{itemize}\setlength{\itemsep}{0.15em}
+        \item \textbf{Supply} $\mu^{\top}x$: expected food per year.
+        \item \textbf{Risk} $x^{\top}\Sigma x=\frac{1}{35}\sum_{t}\bigl(\text{shortfall}_t\bigr)^2$:
+              squared total shortfall of the 15 contracts, averaged over 35 harvests.
       \end{itemize}
-      \slabhead{The question}
-      \begin{itemize}
-        \item Which suppliers (\emph{microregion} $\times$ \emph{crop}) should the public buyer
-              contract, within a \textbf{quota per crop}, to get a \textbf{high expected supply}
-              that stays \textbf{resilient to joint climate shocks}?
-        \item Hard because risk lives in pairs (neighbouring Sertão regions; beans and maize
-              planted in the same fields), and quotas couple every choice.
+      \slabhead{3 \textperiodcentered{} The goal}
+      \vspace*{-0.35cm}
+      \[
+        \max_{x}\;\mu^{\top}x-\tfrac{\lambda}{2}\,x^{\top}\Sigma\,x,\qquad\lambda=0.5
+      \]
+      \vspace*{-0.1cm}
+      \noindent{\scriptsize Risk alone would pick the smallest farms: we trade a little supply for a lot less risk.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 2b. Same problem at three sizes
+% ---------------------------------------------------------------------
+% Figures: Challenge-1/notebooks/challenge1/assets/make_correlation_figure.py
+\begin{frame}{One problem, three sizes}
+  \framesubtitle{The risk structure survives when we shrink the instance}
+  \vspace*{-0.1cm}
+  \centering
+  \includegraphics[height=3.75cm]{problem/risk_correlation_a_full.pdf}\hfill
+  \includegraphics[height=3.75cm]{problem/risk_correlation_b_medium.pdf}\hfill
+  \includegraphics[height=3.75cm]{problem/risk_correlation_c_small.pdf}
+  \par\vspace{0.2cm}
+  \raggedright\footnotesize
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.1em}
+        \item Each cell: how often two candidates lose their harvest in the same years.
+        \item Same crop $\Rightarrow$ fail together; cassava is the most independent crop.
       \end{itemize}
     \end{column}
-    \begin{column}{0.42\textwidth}
-      \footnotesize
-      \slabhead{SDG target \& success metric}
-      \begin{itemize}
-        \item \textbf{SDG 2.4}: resilient food production that adapts to drought,
-              serving \textbf{SDG 2.1}: safe, nutritious food all year round.
-        \item Compare expected annual supply (R\$/yr) and worst-year shortfall (\%)
-              with a portfolio chosen for supply alone.
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}\setlength{\itemsep}{0.1em}
+        \item 26 and 12 are subsets of the 86: same data, same model, same quotas
+              ($10^{15}\to 6\times10^{4}\to 96$ portfolios).
+        \item Small instances can be solved exactly and checked; the full one is the real target.
       \end{itemize}
-      \slabhead{Who is affected}
-      \begin{itemize}
-        \item Students in public schools and families in food assistance, who lose
-              meals when deliveries fail.
-        \item Family-farming cooperatives of 40 microregions, whose income depends on
-              these contracts.
-      \end{itemize}
-      \vspace{0.15cm}
-      {\scriptsize\color{qcsBlue}Data: IBGE PAM 1990--2024 (35 harvests) \textperiodcentered{}
-       86 eligible suppliers \textperiodcentered{} $\approx 10^{15}$ possible portfolios}
     \end{column}
   \end{columns}
 \end{frame}
