@@ -545,34 +545,22 @@
 \end{frame}
 
 % ---------------------------------------------------------------------
-% 13. Team (gradient slide)
+% 13. Thank you (gradient slide) with the QR code
 % ---------------------------------------------------------------------
 {\setbeamertemplate{background}{\gradientbackground}
  \setbeamertemplate{headline}{}\setbeamertemplate{footline}{}
- \setbeamercolor{normal text}{fg=white}
-\begin{frame}[plain,c]
-  \color{white}
-  \vspace*{-0.9cm}
-  \begin{columns}[t,onlytextwidth]
-    \begin{column}{0.32\textwidth}\centering
-      % \includegraphics[width=0.8\linewidth]{team-logo}
-      {\playfont\bfseries\fontsize{22}{26}\selectfont Team\\Logo\par}
-    \end{column}
-    \begin{column}{0.32\textwidth}\centering
-      {\playfont\bfseries\fontsize{22}{26}\selectfont \teamname\par}  % from team.json
-    \end{column}
-    \begin{column}{0.32\textwidth}\centering
-      % \includegraphics[width=0.9\linewidth]{team-photo}
-      {\playfont\bfseries\fontsize{22}{26}\selectfont Team\\Photo\par}
-    \end{column}
-  \end{columns}
-  \vspace{0.6cm}
-  \begin{center}
-    \aleofont\small
-    List all students and mentors\\
-    Student, University, Level, Country, Email\\[0.5em]
-    Mentor, Company, Title, Country, Email
-  \end{center}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=west,align=left,text=white,inner sep=0pt,
+          font=\playfont\bfseries\fontsize{34}{40}\selectfont]
+      at ([xshift=1.15cm,yshift=-3.35cm]current page.north west) {Thank you!};
+    \node[anchor=north west,align=left,text=white,inner sep=0pt,font=\aleofont\fontsize{14}{17}\selectfont]
+      at ([xshift=1.17cm,yshift=-4.45cm]current page.north west)
+      {\teamname\\{\fontsize{10}{12}\selectfont\teamchallenge}};
+    % QR code on a white card
+    \node[fill=white,rounded corners=4pt,inner sep=5pt] at ([xshift=12.6cm,yshift=-3.9cm]current page.north west)
+      {\includegraphics[width=4.0cm]{qrcode/qrcode.png}};
+  \end{tikzpicture}
 \end{frame}
 }
 

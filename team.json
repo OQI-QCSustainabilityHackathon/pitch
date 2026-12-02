@@ -21,7 +21,7 @@
     },
     {
       "name": "Andre Obregon",
-      "photo": "andre-obregon",
+      "photo": "andre_obregon",
       "university": "Pontificia Universidad Católica del Perú",
       "level": "Msc",
       "country": "Peru",
@@ -45,7 +45,7 @@
     },
     {
      "name": "Ronaldo Navarro",
-      "photo": "ronaldo-navarro",
+      "photo": "ronaldo_navarro",
       "university": "Universidad Nacional Autónoma de Mexico",
       "level": "PhD student",
       "country": "Mexico",
