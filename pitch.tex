@@ -233,6 +233,7 @@
       \vspace*{-0.1cm}
       86 candidate producers: 32 beans, 32 maize, 22 cassava.
       The school-meal programme (PNAE) contracts \textbf{15: exactly 5 of each crop}.
+      We also extended the data to five states and 232 producers.
       \[
         \tbinom{32}{5}\tbinom{32}{5}\tbinom{22}{5}\approx\mathbf{1.07\times10^{15}}
         \ \text{possible portfolios}
@@ -243,7 +244,8 @@
       \begin{itemize}\setlength{\itemsep}{0.15em}
         \item \textbf{Supply} $\mu^{\top}x$: expected food per year.
         \item \textbf{Risk} $x^{\top}\Sigma x=\frac{1}{35}\sum_{t}\bigl(\text{shortfall}_t\bigr)^2$:
-              squared total shortfall of the 15 contracts, averaged over 35 harvests.
+              squared total shortfall of the 15 contracts over 35 harvests. Only below-trend
+              harvests count, so a surplus never offsets a shortfall.
       \end{itemize}
       \slabhead{3 \textperiodcentered{} The goal}
       \vspace*{-0.35cm}
@@ -284,34 +286,40 @@
   \colorbox{qcsBlue!7}{\parbox{0.97\linewidth}{\centering\footnotesize
     $x^{\top}\Sigma x = \tfrac{1}{35}\sum_{t}\bigl(\sum_i x_i\,\mu_i \min(d_{it},0)\bigr)^{2}$:
     squared total shortfall of the chosen contracts, averaged over the 35 years.\\
-    {\scriptsize Only losses count (a good harvest never cancels a failure), so contracts that fail together stack up.}}}
+    {\scriptsize Only losses count (a good harvest never cancels a failure), so jointly failing contracts accumulate.}}}
 \end{frame}
 
 % ---------------------------------------------------------------------
-% 2b. Same problem at three sizes
+% 2b. Failures co-occur across crops
 % ---------------------------------------------------------------------
-% Figures: Challenge-1/notebooks/challenge1/assets/make_correlation_figure.py
-\begin{frame}{One problem, three sizes}
-  \framesubtitle{The risk structure survives when we shrink the instance}
-  \vspace*{-0.1cm}
-  \centering
-  \includegraphics[height=3.75cm]{problem/risk_correlation_a_full.pdf}\hfill
-  \includegraphics[height=3.75cm]{problem/risk_correlation_b_medium.pdf}\hfill
-  \includegraphics[height=3.75cm]{problem/risk_correlation_c_small.pdf}
-  \par\vspace{0.2cm}
-  \raggedright\footnotesize
+% Figure: figures/results/shortfall_coocurrence.png (toy instance, 12 suppliers)
+\begin{frame}{Failures co-occur, even across crops}
+  \framesubtitle{Risk comes from regions and crops that fall short in the same years}
+  \vspace*{-0.25cm}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.48\textwidth}
-      \begin{itemize}\setlength{\itemsep}{0.1em}
-        \item Each cell: how often two candidates lose their harvest in the same years.
-        \item Same crop $\Rightarrow$ fail together; cassava is the most independent crop.
-      \end{itemize}
+    \begin{column}{0.50\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=5.55cm,keepaspectratio]{results/shortfall_coocurrence.png}
     \end{column}
-    \begin{column}{0.48\textwidth}
+    \begin{column}{0.47\textwidth}
+      \footnotesize
+      \slabhead{Different crops fail together}
+      Beans and maize of the same region are planted in the same fields:
+      their shortfalls correlate at 0.89--0.95 (Araripina, Pajeú, Vale do Ipojuca).
+      Cassava, a long-cycle crop, is more independent of beans and maize (0.11--0.58).
+
+      \slabhead{How we measure it}
+      Each year we take the difference between the harvest and its expected (trend) value,
+      and keep only the shortfall, $d^{-}=\min(d,0)$:
+      \[
+        \Sigma_{ij}=\tfrac{1}{35}\textstyle\sum_{t} d^{-}_{it}\,d^{-}_{jt}
+      \]
+      \vspace*{-0.35cm}
       \begin{itemize}\setlength{\itemsep}{0.1em}
-        \item 26 and 12 are subsets of the 86: same data, same model, same quotas
-              ($10^{15}\to 6\times10^{4}\to 96$ portfolios).
-        \item Small instances can be solved exactly and checked; the full one is the real target.
+        \item \textbf{Both short in the same year:} $(-)\times(-) = +$, the risk grows.
+              Many such years mean a strong co-failure correlation.
+        \item \textbf{Only one short, or neither:} the product is 0, no joint failure,
+              and a good year never cancels a bad one.
       \end{itemize}
     \end{column}
   \end{columns}
@@ -329,7 +337,7 @@
       \small
       \slabhead{What the model chooses}
       Select one portfolio of microregion--crop pairs in Pernambuco and Paraíba,
-      with exact quotas for beans, maize and cassava.
+      with exact quotas for beans, maize and cassava. (We also extended the dataset to five states and 232 producers.)
 
       \slabhead{What it optimizes}
       Balance higher expected supply against joint harvest shortfalls.
@@ -398,7 +406,7 @@
         \item \textbf{Accuracy by construction.} A fixed Chebyshev polynomial of $A^{-1}$ (QSVT / LCU):
               no training loop, an error bound set in advance.
         \item \textbf{Few qubits.} The register grows with $\log_2$ of the system size:
-              10, 11 and 15 qubits for 12, 26 and 86 suppliers.
+              10, 11, 15 and 16 qubits for 12, 26, 86 and 232 producers.
         \item \textbf{Well conditioned.} The ADMM term $\rho I$ cuts the condition number
               14$\times$ (45 $\rightarrow$ 3.2), so the polynomial stays short.
         \item \textbf{Built in Ket.} \texttt{around}, \texttt{adj}, \texttt{control} and \texttt{evolve};
@@ -445,7 +453,7 @@
 % ---------------------------------------------------------------------
 % Values: Challenge-1/notebooks/challenge1/comparison_results/benchmark_results.csv
 \begin{frame}{Results}
-  \framesubtitle{Q-ADMM finds the proven optimum on every instance}
+  \framesubtitle{Q-ADMM finds the proven optimum on every instance (12, 26, 86 and 232 producers)}
   \vspace*{-0.2cm}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.52\textwidth}
@@ -480,6 +488,45 @@
   \centering
   \includegraphics[width=\linewidth,height=2.75cm,keepaspectratio]{results/resilience_86.pdf}
   \par{\tiny 86 suppliers, 35 harvests (1990--2024). Optimum proven by an exact MILP (HiGHS).}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 9-ext. Scaling up to 232 producers in five states
+% ---------------------------------------------------------------------
+% Data: Challenge-1 data/extended_northeast.xlsx; results from solution/submission-extended-solution-qadmm,
+% recomputed with the Challenge-1 code (portfolio metrics) and checked against an exact MILP (HiGHS).
+\begin{frame}{Scaling up: 232 producers in five states}
+  \framesubtitle{Ceará, Paraíba, Rio Grande do Norte, Pernambuco and Alagoas}
+  \vspace*{-0.2cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \scriptsize
+      \slabhead{The extended problem}
+      \vspace*{-0.1cm}
+      \begin{itemize}\setlength{\itemsep}{0.05em}
+        \item 232 candidates: CE 80, PB 50, RN 38, PE 36, AL 28
+        \item 10 contracts per crop $\Rightarrow$ 30 contracts, $\approx 5\times10^{35}$ portfolios
+        \item Same IBGE PAM data (1990--2024) and the same risk model
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \scriptsize
+      \slabhead{Q-ADMM}
+      \vspace*{-0.1cm}
+      \begin{itemize}\setlength{\itemsep}{0.05em}
+        \item \textbf{16 qubits} (8 system), $\kappa = 19.4$, polynomial degree 197
+        \item Reaches $J = 60.80$, \textbf{the optimum proven} by an exact MILP
+        \item Greedy puts 19 of 30 contracts in Ceará; Q-ADMM uses all five states
+        \item Worst year (1993): \textbf{49.4\,\% $\rightarrow$ 25.2\,\%} \textperiodcentered{}
+              CVaR 41.6\,\% $\rightarrow$ 22.6\,\%
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.05cm}
+  \centering
+  \includegraphics[width=\linewidth,height=3.05cm,keepaspectratio]{results/scaling_232.pdf}
+  \par{\tiny Expected supply R\$\,84.5\,m $\rightarrow$ R\$\,54.3\,m per year. At 232 producers the Chebyshev/QSVT
+   solve is emulated classically; the Ket circuits are simulated up to 86 producers.}
 \end{frame}
 
 % ---------------------------------------------------------------------
