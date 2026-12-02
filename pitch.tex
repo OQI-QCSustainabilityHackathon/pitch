@@ -251,6 +251,37 @@
 \end{frame}
 
 % ---------------------------------------------------------------------
+% 2a. What the risk measures
+% ---------------------------------------------------------------------
+% Figures: Challenge-1/notebooks/challenge1/assets/make_risk_maps.py (no method, no selection)
+\begin{frame}{What the risk measures}
+  \framesubtitle{35 harvests (1990--2024): who fails, and who fails together}
+  \vspace*{-0.15cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \centering
+      \includegraphics[width=0.9\linewidth]{problem/risk_own_map.pdf}
+      \par\vspace{0.05cm}
+      {\scriptsize\textbf{Own risk} $\Sigma_{ii}$: how far a candidate falls below its trend in bad years.
+       Sertão 40--50\,\%, coastal Mata 16--20\,\%.}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering
+      \includegraphics[width=0.9\linewidth]{problem/risk_shared_map.pdf}
+      \par\vspace{0.05cm}
+      {\scriptsize\textbf{Shared risk} $\Sigma_{ij}$: candidates that fail in the same years
+       as Garanhuns beans (\textcolor{qcsOrange}{$\bigstar$}). Neighbours fail together.}
+    \end{column}
+  \end{columns}
+  \vspace{0.08cm}
+  \centering
+  \colorbox{qcsBlue!7}{\parbox{0.97\linewidth}{\centering\footnotesize
+    $x^{\top}\Sigma x = \tfrac{1}{35}\sum_{t}\bigl(\sum_i x_i\,\mu_i \min(d_{it},0)\bigr)^{2}$:
+    squared total shortfall of the chosen contracts, averaged over the 35 years.\\
+    {\scriptsize Only losses count (a good harvest never cancels a failure), so contracts that fail together stack up.}}}
+\end{frame}
+
+% ---------------------------------------------------------------------
 % 2b. Same problem at three sizes
 % ---------------------------------------------------------------------
 % Figures: Challenge-1/notebooks/challenge1/assets/make_correlation_figure.py

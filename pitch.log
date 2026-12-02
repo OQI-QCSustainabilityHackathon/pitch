@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.11.9)  2 DEC 2026 10:52
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.11.9)  2 DEC 2026 11:29
  restricted system commands enabled.
 **pitch.tex
 (./pitch.tex
@@ -1252,132 +1252,144 @@ Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 251.
  [2
 
 <./figures/band.jpg><./figures/problem/candidates_map.pdf>]
-<figures/problem/risk_correlation_a_full.pdf, id=113, 281.98772pt x 257.4183pt>
+<figures/problem/risk_own_map.pdf, id=113, 578.16pt x 303.18146pt>
+File: figures/problem/risk_own_map.pdf Graphic file (type pdf)
+<use figures/problem/risk_own_map.pdf>
+Package luatex.def Info: figures/problem/risk_own_map.pdf  used on input line 2
+82.
+(luatex.def)             Requested size: 179.43224pt x 94.09167pt.
+<figures/problem/risk_shared_map.pdf, id=114, 578.16pt x 303.18146pt>
+File: figures/problem/risk_shared_map.pdf Graphic file (type pdf)
+<use figures/problem/risk_shared_map.pdf>
+Package luatex.def Info: figures/problem/risk_shared_map.pdf  used on input lin
+e 282.
+(luatex.def)             Requested size: 179.43224pt x 94.09167pt.
+File: figures/band.jpg Graphic file (type jpg)
+<use figures/band.jpg>
+Package luatex.def Info: figures/band.jpg  used on input line 282.
+(luatex.def)             Requested size: 455.2446pt x 38.41087pt.
+File: figures/band.jpg Graphic file (type jpg)
+<use figures/band.jpg>
+Package luatex.def Info: figures/band.jpg  used on input line 282.
+(luatex.def)             Requested size: 455.2446pt x 2.27599pt.
+File: figures/logo-workshop.png Graphic file (type png)
+<use figures/logo-workshop.png>
+Package luatex.def Info: figures/logo-workshop.png  used on input line 282.
+(luatex.def)             Requested size: 34.42802pt x 34.41756pt.
+File: figures/logo-cbpf.png Graphic file (type png)
+<use figures/logo-cbpf.png>
+Package luatex.def Info: figures/logo-cbpf.png  used on input line 282.
+(luatex.def)             Requested size: 48.32733pt x 14.79555pt.
+File: figures/logo-venturus.png Graphic file (type png)
+<use figures/logo-venturus.png>
+Package luatex.def Info: figures/logo-venturus.png  used on input line 282.
+(luatex.def)             Requested size: 76.58046pt x 22.76228pt.
+File: figures/logo-cern-oqi.png Graphic file (type png)
+<use figures/logo-cern-oqi.png>
+Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 282.
+(luatex.def)             Requested size: 80.15369pt x 22.1931pt.
+ [3
+
+<./figures/problem/risk_own_map.pdf><./figures/problem/risk_shared_map.pdf>]
+<figures/problem/risk_correlation_a_full.pdf, id=218, 281.98772pt x 257.4183pt>
 
 File: figures/problem/risk_correlation_a_full.pdf Graphic file (type pdf)
 <use figures/problem/risk_correlation_a_full.pdf>
 Package luatex.def Info: figures/problem/risk_correlation_a_full.pdf  used on i
-nput line 281.
+nput line 312.
 (luatex.def)             Requested size: 116.88072pt x 106.69783pt.
-<figures/problem/risk_correlation_b_medium.pdf, id=114, 281.98772pt x 257.4183p
+<figures/problem/risk_correlation_b_medium.pdf, id=219, 281.98772pt x 257.4183p
 t>
 File: figures/problem/risk_correlation_b_medium.pdf Graphic file (type pdf)
 <use figures/problem/risk_correlation_b_medium.pdf>
 Package luatex.def Info: figures/problem/risk_correlation_b_medium.pdf  used on
- input line 281.
+ input line 312.
 (luatex.def)             Requested size: 116.88072pt x 106.69783pt.
-<figures/problem/risk_correlation_c_small.pdf, id=115, 337.68016pt x 257.4183pt
+<figures/problem/risk_correlation_c_small.pdf, id=220, 337.68016pt x 257.4183pt
 >
 File: figures/problem/risk_correlation_c_small.pdf Graphic file (type pdf)
 <use figures/problem/risk_correlation_c_small.pdf>
 Package luatex.def Info: figures/problem/risk_correlation_c_small.pdf  used on 
-input line 281.
+input line 312.
 (luatex.def)             Requested size: 139.96461pt x 106.69783pt.
 File: figures/band.jpg Graphic file (type jpg)
 <use figures/band.jpg>
-Package luatex.def Info: figures/band.jpg  used on input line 281.
+Package luatex.def Info: figures/band.jpg  used on input line 312.
 (luatex.def)             Requested size: 455.2446pt x 38.41087pt.
 File: figures/band.jpg Graphic file (type jpg)
 <use figures/band.jpg>
-Package luatex.def Info: figures/band.jpg  used on input line 281.
+Package luatex.def Info: figures/band.jpg  used on input line 312.
 (luatex.def)             Requested size: 455.2446pt x 2.27599pt.
 File: figures/logo-workshop.png Graphic file (type png)
 <use figures/logo-workshop.png>
-Package luatex.def Info: figures/logo-workshop.png  used on input line 281.
+Package luatex.def Info: figures/logo-workshop.png  used on input line 312.
 (luatex.def)             Requested size: 34.42802pt x 34.41756pt.
 File: figures/logo-cbpf.png Graphic file (type png)
 <use figures/logo-cbpf.png>
-Package luatex.def Info: figures/logo-cbpf.png  used on input line 281.
+Package luatex.def Info: figures/logo-cbpf.png  used on input line 312.
 (luatex.def)             Requested size: 48.32733pt x 14.79555pt.
 File: figures/logo-venturus.png Graphic file (type png)
 <use figures/logo-venturus.png>
-Package luatex.def Info: figures/logo-venturus.png  used on input line 281.
+Package luatex.def Info: figures/logo-venturus.png  used on input line 312.
 (luatex.def)             Requested size: 76.58046pt x 22.76228pt.
 File: figures/logo-cern-oqi.png Graphic file (type png)
 <use figures/logo-cern-oqi.png>
-Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 281.
+Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 312.
 (luatex.def)             Requested size: 80.15369pt x 22.1931pt.
- [3
+ [4
 
 <./figures/problem/risk_correlation_a_full.pdf><./figures/problem/risk_correlati
 on_b_medium.pdf><./figures/problem/risk_correlation_c_small.pdf>]
 File: figures/band.jpg Graphic file (type jpg)
 <use figures/band.jpg>
-Package luatex.def Info: figures/band.jpg  used on input line 311.
+Package luatex.def Info: figures/band.jpg  used on input line 342.
 (luatex.def)             Requested size: 455.2446pt x 38.41087pt.
 File: figures/band.jpg Graphic file (type jpg)
 <use figures/band.jpg>
-Package luatex.def Info: figures/band.jpg  used on input line 311.
+Package luatex.def Info: figures/band.jpg  used on input line 342.
 (luatex.def)             Requested size: 455.2446pt x 2.27599pt.
 File: figures/logo-workshop.png Graphic file (type png)
 <use figures/logo-workshop.png>
-Package luatex.def Info: figures/logo-workshop.png  used on input line 311.
+Package luatex.def Info: figures/logo-workshop.png  used on input line 342.
 (luatex.def)             Requested size: 34.42802pt x 34.41756pt.
 File: figures/logo-cbpf.png Graphic file (type png)
 <use figures/logo-cbpf.png>
-Package luatex.def Info: figures/logo-cbpf.png  used on input line 311.
+Package luatex.def Info: figures/logo-cbpf.png  used on input line 342.
 (luatex.def)             Requested size: 48.32733pt x 14.79555pt.
 File: figures/logo-venturus.png Graphic file (type png)
 <use figures/logo-venturus.png>
-Package luatex.def Info: figures/logo-venturus.png  used on input line 311.
+Package luatex.def Info: figures/logo-venturus.png  used on input line 342.
 (luatex.def)             Requested size: 76.58046pt x 22.76228pt.
 File: figures/logo-cern-oqi.png Graphic file (type png)
 <use figures/logo-cern-oqi.png>
-Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 311.
-(luatex.def)             Requested size: 80.15369pt x 22.1931pt.
- [4
-
-]
-File: figures/band.jpg Graphic file (type jpg)
-<use figures/band.jpg>
-Package luatex.def Info: figures/band.jpg  used on input line 346.
-(luatex.def)             Requested size: 455.2446pt x 38.41087pt.
-File: figures/band.jpg Graphic file (type jpg)
-<use figures/band.jpg>
-Package luatex.def Info: figures/band.jpg  used on input line 346.
-(luatex.def)             Requested size: 455.2446pt x 2.27599pt.
-File: figures/logo-workshop.png Graphic file (type png)
-<use figures/logo-workshop.png>
-Package luatex.def Info: figures/logo-workshop.png  used on input line 346.
-(luatex.def)             Requested size: 34.42802pt x 34.41756pt.
-File: figures/logo-cbpf.png Graphic file (type png)
-<use figures/logo-cbpf.png>
-Package luatex.def Info: figures/logo-cbpf.png  used on input line 346.
-(luatex.def)             Requested size: 48.32733pt x 14.79555pt.
-File: figures/logo-venturus.png Graphic file (type png)
-<use figures/logo-venturus.png>
-Package luatex.def Info: figures/logo-venturus.png  used on input line 346.
-(luatex.def)             Requested size: 76.58046pt x 22.76228pt.
-File: figures/logo-cern-oqi.png Graphic file (type png)
-<use figures/logo-cern-oqi.png>
-Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 346.
+Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 342.
 (luatex.def)             Requested size: 80.15369pt x 22.1931pt.
  [5
 
 ]
 File: figures/band.jpg Graphic file (type jpg)
 <use figures/band.jpg>
-Package luatex.def Info: figures/band.jpg  used on input line 374.
+Package luatex.def Info: figures/band.jpg  used on input line 377.
 (luatex.def)             Requested size: 455.2446pt x 38.41087pt.
 File: figures/band.jpg Graphic file (type jpg)
 <use figures/band.jpg>
-Package luatex.def Info: figures/band.jpg  used on input line 374.
+Package luatex.def Info: figures/band.jpg  used on input line 377.
 (luatex.def)             Requested size: 455.2446pt x 2.27599pt.
 File: figures/logo-workshop.png Graphic file (type png)
 <use figures/logo-workshop.png>
-Package luatex.def Info: figures/logo-workshop.png  used on input line 374.
+Package luatex.def Info: figures/logo-workshop.png  used on input line 377.
 (luatex.def)             Requested size: 34.42802pt x 34.41756pt.
 File: figures/logo-cbpf.png Graphic file (type png)
 <use figures/logo-cbpf.png>
-Package luatex.def Info: figures/logo-cbpf.png  used on input line 374.
+Package luatex.def Info: figures/logo-cbpf.png  used on input line 377.
 (luatex.def)             Requested size: 48.32733pt x 14.79555pt.
 File: figures/logo-venturus.png Graphic file (type png)
 <use figures/logo-venturus.png>
-Package luatex.def Info: figures/logo-venturus.png  used on input line 374.
+Package luatex.def Info: figures/logo-venturus.png  used on input line 377.
 (luatex.def)             Requested size: 76.58046pt x 22.76228pt.
 File: figures/logo-cern-oqi.png Graphic file (type png)
 <use figures/logo-cern-oqi.png>
-Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 374.
+Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 377.
 (luatex.def)             Requested size: 80.15369pt x 22.1931pt.
  [6
 
@@ -1411,248 +1423,182 @@ Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 405.
 ]
 File: figures/band.jpg Graphic file (type jpg)
 <use figures/band.jpg>
-Package luatex.def Info: figures/band.jpg  used on input line 426.
+Package luatex.def Info: figures/band.jpg  used on input line 436.
 (luatex.def)             Requested size: 455.2446pt x 38.41087pt.
 File: figures/band.jpg Graphic file (type jpg)
 <use figures/band.jpg>
-Package luatex.def Info: figures/band.jpg  used on input line 426.
+Package luatex.def Info: figures/band.jpg  used on input line 436.
 (luatex.def)             Requested size: 455.2446pt x 2.27599pt.
 File: figures/logo-workshop.png Graphic file (type png)
 <use figures/logo-workshop.png>
-Package luatex.def Info: figures/logo-workshop.png  used on input line 426.
+Package luatex.def Info: figures/logo-workshop.png  used on input line 436.
 (luatex.def)             Requested size: 34.42802pt x 34.41756pt.
 File: figures/logo-cbpf.png Graphic file (type png)
 <use figures/logo-cbpf.png>
-Package luatex.def Info: figures/logo-cbpf.png  used on input line 426.
+Package luatex.def Info: figures/logo-cbpf.png  used on input line 436.
 (luatex.def)             Requested size: 48.32733pt x 14.79555pt.
 File: figures/logo-venturus.png Graphic file (type png)
 <use figures/logo-venturus.png>
-Package luatex.def Info: figures/logo-venturus.png  used on input line 426.
+Package luatex.def Info: figures/logo-venturus.png  used on input line 436.
 (luatex.def)             Requested size: 76.58046pt x 22.76228pt.
 File: figures/logo-cern-oqi.png Graphic file (type png)
 <use figures/logo-cern-oqi.png>
-Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 426.
+Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 436.
 (luatex.def)             Requested size: 80.15369pt x 22.1931pt.
  [8
 
 ]
-<figures/comparison-QUBO-QAOA-Q_ADMM.png, id=340, 1883.035pt x 921.4425pt>
-File: figures/comparison-QUBO-QAOA-Q_ADMM.png Graphic file (type png)
-<use figures/comparison-QUBO-QAOA-Q_ADMM.png>
-Package luatex.def Info: figures/comparison-QUBO-QAOA-Q_ADMM.png  used on input
- line 434.
-(luatex.def)             Requested size: 348.84448pt x 170.70322pt.
 File: figures/band.jpg Graphic file (type jpg)
 <use figures/band.jpg>
-Package luatex.def Info: figures/band.jpg  used on input line 434.
+Package luatex.def Info: figures/band.jpg  used on input line 457.
 (luatex.def)             Requested size: 455.2446pt x 38.41087pt.
 File: figures/band.jpg Graphic file (type jpg)
 <use figures/band.jpg>
-Package luatex.def Info: figures/band.jpg  used on input line 434.
+Package luatex.def Info: figures/band.jpg  used on input line 457.
 (luatex.def)             Requested size: 455.2446pt x 2.27599pt.
 File: figures/logo-workshop.png Graphic file (type png)
 <use figures/logo-workshop.png>
-Package luatex.def Info: figures/logo-workshop.png  used on input line 434.
+Package luatex.def Info: figures/logo-workshop.png  used on input line 457.
 (luatex.def)             Requested size: 34.42802pt x 34.41756pt.
 File: figures/logo-cbpf.png Graphic file (type png)
 <use figures/logo-cbpf.png>
-Package luatex.def Info: figures/logo-cbpf.png  used on input line 434.
+Package luatex.def Info: figures/logo-cbpf.png  used on input line 457.
 (luatex.def)             Requested size: 48.32733pt x 14.79555pt.
 File: figures/logo-venturus.png Graphic file (type png)
 <use figures/logo-venturus.png>
-Package luatex.def Info: figures/logo-venturus.png  used on input line 434.
+Package luatex.def Info: figures/logo-venturus.png  used on input line 457.
 (luatex.def)             Requested size: 76.58046pt x 22.76228pt.
 File: figures/logo-cern-oqi.png Graphic file (type png)
 <use figures/logo-cern-oqi.png>
-Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 434.
+Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 457.
 (luatex.def)             Requested size: 80.15369pt x 22.1931pt.
  [9
+
+]
+<figures/comparison-QUBO-QAOA-Q_ADMM.png, id=445, 1883.035pt x 921.4425pt>
+File: figures/comparison-QUBO-QAOA-Q_ADMM.png Graphic file (type png)
+<use figures/comparison-QUBO-QAOA-Q_ADMM.png>
+Package luatex.def Info: figures/comparison-QUBO-QAOA-Q_ADMM.png  used on input
+ line 465.
+(luatex.def)             Requested size: 348.84448pt x 170.70322pt.
+File: figures/band.jpg Graphic file (type jpg)
+<use figures/band.jpg>
+Package luatex.def Info: figures/band.jpg  used on input line 465.
+(luatex.def)             Requested size: 455.2446pt x 38.41087pt.
+File: figures/band.jpg Graphic file (type jpg)
+<use figures/band.jpg>
+Package luatex.def Info: figures/band.jpg  used on input line 465.
+(luatex.def)             Requested size: 455.2446pt x 2.27599pt.
+File: figures/logo-workshop.png Graphic file (type png)
+<use figures/logo-workshop.png>
+Package luatex.def Info: figures/logo-workshop.png  used on input line 465.
+(luatex.def)             Requested size: 34.42802pt x 34.41756pt.
+File: figures/logo-cbpf.png Graphic file (type png)
+<use figures/logo-cbpf.png>
+Package luatex.def Info: figures/logo-cbpf.png  used on input line 465.
+(luatex.def)             Requested size: 48.32733pt x 14.79555pt.
+File: figures/logo-venturus.png Graphic file (type png)
+<use figures/logo-venturus.png>
+Package luatex.def Info: figures/logo-venturus.png  used on input line 465.
+(luatex.def)             Requested size: 76.58046pt x 22.76228pt.
+File: figures/logo-cern-oqi.png Graphic file (type png)
+<use figures/logo-cern-oqi.png>
+Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 465.
+(luatex.def)             Requested size: 80.15369pt x 22.1931pt.
+ [10
 
 <./figures/comparison-QUBO-QAOA-Q_ADMM.png>]
 File: figures/band.jpg Graphic file (type jpg)
 <use figures/band.jpg>
-Package luatex.def Info: figures/band.jpg  used on input line 466.
+Package luatex.def Info: figures/band.jpg  used on input line 497.
 (luatex.def)             Requested size: 455.2446pt x 38.41087pt.
 File: figures/band.jpg Graphic file (type jpg)
 <use figures/band.jpg>
-Package luatex.def Info: figures/band.jpg  used on input line 466.
+Package luatex.def Info: figures/band.jpg  used on input line 497.
 (luatex.def)             Requested size: 455.2446pt x 2.27599pt.
 File: figures/logo-workshop.png Graphic file (type png)
 <use figures/logo-workshop.png>
-Package luatex.def Info: figures/logo-workshop.png  used on input line 466.
+Package luatex.def Info: figures/logo-workshop.png  used on input line 497.
 (luatex.def)             Requested size: 34.42802pt x 34.41756pt.
 File: figures/logo-cbpf.png Graphic file (type png)
 <use figures/logo-cbpf.png>
-Package luatex.def Info: figures/logo-cbpf.png  used on input line 466.
+Package luatex.def Info: figures/logo-cbpf.png  used on input line 497.
 (luatex.def)             Requested size: 48.32733pt x 14.79555pt.
 File: figures/logo-venturus.png Graphic file (type png)
 <use figures/logo-venturus.png>
-Package luatex.def Info: figures/logo-venturus.png  used on input line 466.
+Package luatex.def Info: figures/logo-venturus.png  used on input line 497.
 (luatex.def)             Requested size: 76.58046pt x 22.76228pt.
 File: figures/logo-cern-oqi.png Graphic file (type png)
 <use figures/logo-cern-oqi.png>
-Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 466.
+Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 497.
 (luatex.def)             Requested size: 80.15369pt x 22.1931pt.
- [10
+ [11
 
 ]
-Overfull \hbox (9.32896pt too wide) in paragraph at lines 508--508
+Overfull \hbox (9.32896pt too wide) in paragraph at lines 539--539
 [][]  
  []
 
 File: figures/band.jpg Graphic file (type jpg)
 <use figures/band.jpg>
-Package luatex.def Info: figures/band.jpg  used on input line 508.
+Package luatex.def Info: figures/band.jpg  used on input line 539.
 (luatex.def)             Requested size: 455.2446pt x 38.41087pt.
 File: figures/band.jpg Graphic file (type jpg)
 <use figures/band.jpg>
-Package luatex.def Info: figures/band.jpg  used on input line 508.
+Package luatex.def Info: figures/band.jpg  used on input line 539.
 (luatex.def)             Requested size: 455.2446pt x 2.27599pt.
 File: figures/logo-workshop.png Graphic file (type png)
 <use figures/logo-workshop.png>
-Package luatex.def Info: figures/logo-workshop.png  used on input line 508.
+Package luatex.def Info: figures/logo-workshop.png  used on input line 539.
 (luatex.def)             Requested size: 34.42802pt x 34.41756pt.
 File: figures/logo-cbpf.png Graphic file (type png)
 <use figures/logo-cbpf.png>
-Package luatex.def Info: figures/logo-cbpf.png  used on input line 508.
+Package luatex.def Info: figures/logo-cbpf.png  used on input line 539.
 (luatex.def)             Requested size: 48.32733pt x 14.79555pt.
 File: figures/logo-venturus.png Graphic file (type png)
 <use figures/logo-venturus.png>
-Package luatex.def Info: figures/logo-venturus.png  used on input line 508.
+Package luatex.def Info: figures/logo-venturus.png  used on input line 539.
 (luatex.def)             Requested size: 76.58046pt x 22.76228pt.
 File: figures/logo-cern-oqi.png Graphic file (type png)
 <use figures/logo-cern-oqi.png>
-Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 508.
+Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 539.
 (luatex.def)             Requested size: 80.15369pt x 22.1931pt.
-[11
+[12
 
 ]
-<figures/brazil_scalability.png, id=359, 212.4738pt x 192.9609pt>
+<figures/brazil_scalability.png, id=463, 212.4738pt x 192.9609pt>
 File: figures/brazil_scalability.png Graphic file (type png)
 <use figures/brazil_scalability.png>
-Package luatex.def Info: figures/brazil_scalability.png  used on input line 532
+Package luatex.def Info: figures/brazil_scalability.png  used on input line 563
 .
 (luatex.def)             Requested size: 177.01782pt x 160.76108pt.
 File: figures/band.jpg Graphic file (type jpg)
 <use figures/band.jpg>
-Package luatex.def Info: figures/band.jpg  used on input line 532.
+Package luatex.def Info: figures/band.jpg  used on input line 563.
 (luatex.def)             Requested size: 455.2446pt x 38.41087pt.
 File: figures/band.jpg Graphic file (type jpg)
 <use figures/band.jpg>
-Package luatex.def Info: figures/band.jpg  used on input line 532.
+Package luatex.def Info: figures/band.jpg  used on input line 563.
 (luatex.def)             Requested size: 455.2446pt x 2.27599pt.
 File: figures/logo-workshop.png Graphic file (type png)
 <use figures/logo-workshop.png>
-Package luatex.def Info: figures/logo-workshop.png  used on input line 532.
+Package luatex.def Info: figures/logo-workshop.png  used on input line 563.
 (luatex.def)             Requested size: 34.42802pt x 34.41756pt.
 File: figures/logo-cbpf.png Graphic file (type png)
 <use figures/logo-cbpf.png>
-Package luatex.def Info: figures/logo-cbpf.png  used on input line 532.
+Package luatex.def Info: figures/logo-cbpf.png  used on input line 563.
 (luatex.def)             Requested size: 48.32733pt x 14.79555pt.
 File: figures/logo-venturus.png Graphic file (type png)
 <use figures/logo-venturus.png>
-Package luatex.def Info: figures/logo-venturus.png  used on input line 532.
+Package luatex.def Info: figures/logo-venturus.png  used on input line 563.
 (luatex.def)             Requested size: 76.58046pt x 22.76228pt.
 File: figures/logo-cern-oqi.png Graphic file (type png)
 <use figures/logo-cern-oqi.png>
-Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 532.
-(luatex.def)             Requested size: 80.15369pt x 22.1931pt.
- [12
-
-<./figures/brazil_scalability.png>]
-File: figures/band.jpg Graphic file (type jpg)
-<use figures/band.jpg>
-Package luatex.def Info: figures/band.jpg  used on input line 545.
-(luatex.def)             Requested size: 455.2446pt x 38.41087pt.
-File: figures/band.jpg Graphic file (type jpg)
-<use figures/band.jpg>
-Package luatex.def Info: figures/band.jpg  used on input line 545.
-(luatex.def)             Requested size: 455.2446pt x 2.27599pt.
-File: figures/logo-workshop.png Graphic file (type png)
-<use figures/logo-workshop.png>
-Package luatex.def Info: figures/logo-workshop.png  used on input line 545.
-(luatex.def)             Requested size: 34.42802pt x 34.41756pt.
-File: figures/logo-cbpf.png Graphic file (type png)
-<use figures/logo-cbpf.png>
-Package luatex.def Info: figures/logo-cbpf.png  used on input line 545.
-(luatex.def)             Requested size: 48.32733pt x 14.79555pt.
-File: figures/logo-venturus.png Graphic file (type png)
-<use figures/logo-venturus.png>
-Package luatex.def Info: figures/logo-venturus.png  used on input line 545.
-(luatex.def)             Requested size: 76.58046pt x 22.76228pt.
-File: figures/logo-cern-oqi.png Graphic file (type png)
-<use figures/logo-cern-oqi.png>
-Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 545.
+Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 563.
 (luatex.def)             Requested size: 80.15369pt x 22.1931pt.
  [13
 
-]
-<figures/qrcode/qrcode.png, id=371, 192.72pt x 191.71625pt>
-File: figures/qrcode/qrcode.png Graphic file (type png)
-<use figures/qrcode/qrcode.png>
-Package luatex.def Info: figures/qrcode/qrcode.png  used on input line 564.
-(luatex.def)             Requested size: 113.81102pt x 113.2169pt.
-File: figures/bg-title.jpg Graphic file (type jpg)
-<use figures/bg-title.jpg>
-Package luatex.def Info: figures/bg-title.jpg  used on input line 564.
-(luatex.def)             Requested size: 455.2446pt x 256.07509pt.
-File: figures/logo-cbpf.png Graphic file (type png)
-<use figures/logo-cbpf.png>
-Package luatex.def Info: figures/logo-cbpf.png  used on input line 564.
-(luatex.def)             Requested size: 48.32733pt x 14.79555pt.
-File: figures/logo-venturus.png Graphic file (type png)
-<use figures/logo-venturus.png>
-Package luatex.def Info: figures/logo-venturus.png  used on input line 564.
-(luatex.def)             Requested size: 76.58046pt x 22.76228pt.
-File: figures/logo-cern-oqi.png Graphic file (type png)
-<use figures/logo-cern-oqi.png>
-Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 564.
-(luatex.def)             Requested size: 80.15369pt x 22.1931pt.
- [14
-
-<./figures/qrcode/qrcode.png>]
-<figures/team/nara_avila.jpg, id=378, 1085.05376pt x 1223.57124pt>
-File: figures/team/nara_avila.jpg Graphic file (type jpg)
-<use figures/team/nara_avila.jpg>
-Package luatex.def Info: figures/team/nara_avila.jpg  used on input line 1.
-(luatex.def)             Requested size: 40.8616pt x 46.09332pt.
-<figures/team/ernesto_lana.png, id=379, 466.74374pt x 463.7325pt>
-File: figures/team/ernesto_lana.png Graphic file (type png)
-<use figures/team/ernesto_lana.png>
-Package luatex.def Info: figures/team/ernesto_lana.png  used on input line 2.
-(luatex.def)             Requested size: 46.39223pt x 46.09332pt.
-<figures/team/andre_obregon.png, id=380, 667.49374pt x 868.24374pt>
-File: figures/team/andre_obregon.png Graphic file (type png)
-<use figures/team/andre_obregon.png>
-Package luatex.def Info: figures/team/andre_obregon.png  used on input line 3.
-(luatex.def)             Requested size: 35.43404pt x 46.09332pt.
-<figures/team/cassiana_lucas.png, id=381, 666.49pt x 793.96625pt>
-File: figures/team/cassiana_lucas.png Graphic file (type png)
-<use figures/team/cassiana_lucas.png>
-Package luatex.def Info: figures/team/cassiana_lucas.png  used on input line 4.
-
-(luatex.def)             Requested size: 38.68593pt x 46.09332pt.
-<figures/team/luciana_dias.png, id=382, 463.7325pt x 451.6875pt>
-File: figures/team/luciana_dias.png Graphic file (type png)
-<use figures/team/luciana_dias.png>
-Package luatex.def Info: figures/team/luciana_dias.png  used on input line 5.
-(luatex.def)             Requested size: 47.31706pt x 46.09332pt.
-<figures/team/ronaldo_navarro.png, id=383, 881.2925pt x 888.31876pt>
-File: figures/team/ronaldo_navarro.png Graphic file (type png)
-<use figures/team/ronaldo_navarro.png>
-Package luatex.def Info: figures/team/ronaldo_navarro.png  used on input line 6
-.
-(luatex.def)             Requested size: 45.72124pt x 46.09332pt.
-<figures/team/abel_alejos.png, id=384, 622.325pt x 775.89874pt>
-File: figures/team/abel_alejos.png Graphic file (type png)
-<use figures/team/abel_alejos.png>
-Package luatex.def Info: figures/team/abel_alejos.png  used on input line 7.
-(luatex.def)             Requested size: 36.96754pt x 46.09332pt.
-<figures/team/evandro_rosa.png, id=385, 672.5125pt x 674.52pt>
-File: figures/team/evandro_rosa.png Graphic file (type png)
-<use figures/team/evandro_rosa.png>
-Package luatex.def Info: figures/team/evandro_rosa.png  used on input line 8.
-(luatex.def)             Requested size: 45.95189pt x 46.09332pt.
+<./figures/brazil_scalability.png>]
 File: figures/band.jpg Graphic file (type jpg)
 <use figures/band.jpg>
 Package luatex.def Info: figures/band.jpg  used on input line 576.
@@ -1677,7 +1623,100 @@ File: figures/logo-cern-oqi.png Graphic file (type png)
 <use figures/logo-cern-oqi.png>
 Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 576.
 (luatex.def)             Requested size: 80.15369pt x 22.1931pt.
+ [14
+
+]
+<figures/qrcode/qrcode.png, id=475, 192.72pt x 191.71625pt>
+File: figures/qrcode/qrcode.png Graphic file (type png)
+<use figures/qrcode/qrcode.png>
+Package luatex.def Info: figures/qrcode/qrcode.png  used on input line 595.
+(luatex.def)             Requested size: 113.81102pt x 113.2169pt.
+File: figures/bg-title.jpg Graphic file (type jpg)
+<use figures/bg-title.jpg>
+Package luatex.def Info: figures/bg-title.jpg  used on input line 595.
+(luatex.def)             Requested size: 455.2446pt x 256.07509pt.
+File: figures/logo-cbpf.png Graphic file (type png)
+<use figures/logo-cbpf.png>
+Package luatex.def Info: figures/logo-cbpf.png  used on input line 595.
+(luatex.def)             Requested size: 48.32733pt x 14.79555pt.
+File: figures/logo-venturus.png Graphic file (type png)
+<use figures/logo-venturus.png>
+Package luatex.def Info: figures/logo-venturus.png  used on input line 595.
+(luatex.def)             Requested size: 76.58046pt x 22.76228pt.
+File: figures/logo-cern-oqi.png Graphic file (type png)
+<use figures/logo-cern-oqi.png>
+Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 595.
+(luatex.def)             Requested size: 80.15369pt x 22.1931pt.
  [15
+
+<./figures/qrcode/qrcode.png>]
+<figures/team/nara_avila.jpg, id=482, 1085.05376pt x 1223.57124pt>
+File: figures/team/nara_avila.jpg Graphic file (type jpg)
+<use figures/team/nara_avila.jpg>
+Package luatex.def Info: figures/team/nara_avila.jpg  used on input line 1.
+(luatex.def)             Requested size: 40.8616pt x 46.09332pt.
+<figures/team/ernesto_lana.png, id=483, 466.74374pt x 463.7325pt>
+File: figures/team/ernesto_lana.png Graphic file (type png)
+<use figures/team/ernesto_lana.png>
+Package luatex.def Info: figures/team/ernesto_lana.png  used on input line 2.
+(luatex.def)             Requested size: 46.39223pt x 46.09332pt.
+<figures/team/andre_obregon.png, id=484, 667.49374pt x 868.24374pt>
+File: figures/team/andre_obregon.png Graphic file (type png)
+<use figures/team/andre_obregon.png>
+Package luatex.def Info: figures/team/andre_obregon.png  used on input line 3.
+(luatex.def)             Requested size: 35.43404pt x 46.09332pt.
+<figures/team/cassiana_lucas.png, id=485, 666.49pt x 793.96625pt>
+File: figures/team/cassiana_lucas.png Graphic file (type png)
+<use figures/team/cassiana_lucas.png>
+Package luatex.def Info: figures/team/cassiana_lucas.png  used on input line 4.
+
+(luatex.def)             Requested size: 38.68593pt x 46.09332pt.
+<figures/team/luciana_dias.png, id=486, 463.7325pt x 451.6875pt>
+File: figures/team/luciana_dias.png Graphic file (type png)
+<use figures/team/luciana_dias.png>
+Package luatex.def Info: figures/team/luciana_dias.png  used on input line 5.
+(luatex.def)             Requested size: 47.31706pt x 46.09332pt.
+<figures/team/ronaldo_navarro.png, id=487, 881.2925pt x 888.31876pt>
+File: figures/team/ronaldo_navarro.png Graphic file (type png)
+<use figures/team/ronaldo_navarro.png>
+Package luatex.def Info: figures/team/ronaldo_navarro.png  used on input line 6
+.
+(luatex.def)             Requested size: 45.72124pt x 46.09332pt.
+<figures/team/abel_alejos.png, id=488, 622.325pt x 775.89874pt>
+File: figures/team/abel_alejos.png Graphic file (type png)
+<use figures/team/abel_alejos.png>
+Package luatex.def Info: figures/team/abel_alejos.png  used on input line 7.
+(luatex.def)             Requested size: 36.96754pt x 46.09332pt.
+<figures/team/evandro_rosa.png, id=489, 672.5125pt x 674.52pt>
+File: figures/team/evandro_rosa.png Graphic file (type png)
+<use figures/team/evandro_rosa.png>
+Package luatex.def Info: figures/team/evandro_rosa.png  used on input line 8.
+(luatex.def)             Requested size: 45.95189pt x 46.09332pt.
+File: figures/band.jpg Graphic file (type jpg)
+<use figures/band.jpg>
+Package luatex.def Info: figures/band.jpg  used on input line 607.
+(luatex.def)             Requested size: 455.2446pt x 38.41087pt.
+File: figures/band.jpg Graphic file (type jpg)
+<use figures/band.jpg>
+Package luatex.def Info: figures/band.jpg  used on input line 607.
+(luatex.def)             Requested size: 455.2446pt x 2.27599pt.
+File: figures/logo-workshop.png Graphic file (type png)
+<use figures/logo-workshop.png>
+Package luatex.def Info: figures/logo-workshop.png  used on input line 607.
+(luatex.def)             Requested size: 34.42802pt x 34.41756pt.
+File: figures/logo-cbpf.png Graphic file (type png)
+<use figures/logo-cbpf.png>
+Package luatex.def Info: figures/logo-cbpf.png  used on input line 607.
+(luatex.def)             Requested size: 48.32733pt x 14.79555pt.
+File: figures/logo-venturus.png Graphic file (type png)
+<use figures/logo-venturus.png>
+Package luatex.def Info: figures/logo-venturus.png  used on input line 607.
+(luatex.def)             Requested size: 76.58046pt x 22.76228pt.
+File: figures/logo-cern-oqi.png Graphic file (type png)
+<use figures/logo-cern-oqi.png>
+Package luatex.def Info: figures/logo-cern-oqi.png  used on input line 607.
+(luatex.def)             Requested size: 80.15369pt x 22.1931pt.
+ [16
 
 <./figures/team/nara_avila.jpg><./figures/team/ernesto_lana.png><./figures/team/
 andre_obregon.png><./figures/team/cassiana_lucas.png><./figures/team/luciana_dia
@@ -1702,16 +1741,16 @@ Package rerunfilecheck Info: File `pitch.out' has not changed.
 )
 
 Here is how much of LuaTeX's memory you used:
- 28688 strings out of 476076
+ 28740 strings out of 476076
  100000,1144653 words of node,token memory allocated
- 16508 words of node memory still in use:
+ 16516 words of node memory still in use:
    282 hlist, 15 vlist, 12 rule, 53 disc, 35 local_par, 532 glue, 15 kern, 60 pe
-nalty, 601 glyph, 784 attribute, 67 glue_spec, 784 attribute_list, 6 write, 2 sa
+nalty, 601 glyph, 786 attribute, 67 glue_spec, 786 attribute_list, 6 write, 2 sa
 ve_pos, 273 pdf_literal, 74 pdf_colorstack, 8 pdf_setmatrix, 8 pdf_save, 8 pdf_r
 estore nodes
-   avail lists: 2:510,3:915,4:224,5:148,6:74,7:3071,8:65,9:886,10:19,11:165
- 49987 multiletter control sequences out of 65536+600000
- 107 fonts using 24498191 bytes
+   avail lists: 2:510,3:915,4:224,5:146,6:74,7:3071,8:65,9:886,10:19,11:165
+ 50013 multiletter control sequences out of 65536+600000
+ 108 fonts using 25055639 bytes
  128i,13n,116p,379b,1080s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman7-regular.ot
 f></System/Library/Fonts/Supplemental/Arial Italic.ttf></usr/local/texlive/2026/
@@ -1730,11 +1769,12 @@ blic/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/publi
 c/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/a
 msfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsf
 onts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfont
-s/cm/cmsy9.pfb>
-Output written on pitch.pdf (15 pages, 24974236 bytes).
+s/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/s
+ymbols/msam7.pfb>
+Output written on pitch.pdf (16 pages, 25232811 bytes).
 
-PDF statistics: 484 PDF objects out of 1000 (max. 8388607)
- 198 compressed objects within 2 object streams
- 31 named destinations out of 1000 (max. 1048576)
+PDF statistics: 594 PDF objects out of 1000 (max. 8388607)
+ 231 compressed objects within 3 object streams
+ 33 named destinations out of 1000 (max. 1048576)
  16 words of extra memory for PDF output out of 10000 (max. 100000000)
 

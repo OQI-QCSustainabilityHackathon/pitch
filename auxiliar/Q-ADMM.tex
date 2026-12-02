@@ -1,0 +1,690 @@
+
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usetheme{metropolis}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[table]{xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% Colors
+\definecolor{qblue}{HTML}{2563EB}
+\definecolor{cgreen}{HTML}{15803D}
+\definecolor{myorange}{HTML}{D97706}
+\definecolor{riskred}{HTML}{DC2626}
+
+\tikzset{
+    classical/.style={
+        draw=cgreen,
+        fill=cgreen!8,
+        rounded corners,
+        align=center,
+        minimum height=1cm
+    },
+    quantum/.style={
+        draw=qblue,
+        fill=qblue!8,
+        rounded corners,
+        align=center,
+        minimum height=1cm
+    },
+    supplier/.style={
+        draw,
+        rounded corners,
+        align=center,
+        minimum width=2.5cm,
+        minimum height=1.7cm
+    },
+    arrow/.style={
+        -{Stealth[length=2.5mm]},
+        thick
+    }
+}
+
+\title{Quantum Computing for Sustainable Procurement}
+\subtitle{A Hybrid Q-ADMM Approach}
+\author{Rio Quantum Hack 2026}
+\date{}
+
+\begin{document}
+
+% =============================================
+% SLIDE 1: TITLE
+% =============================================
+
+\maketitle
+
+% =============================================
+% SLIDE 2: MOTIVATING EXAMPLE
+% =============================================
+
+\begin{frame}{Which suppliers should we select?}
+
+Imagine that a public institution needs to
+contract \alert{two out of three suppliers}.
+
+\vspace{0.4cm}
+
+\begin{center}
+\begin{tikzpicture}
+
+\node[supplier,fill=myorange!10] (A) {
+    \textbf{Supplier A}\\[2mm]
+    {\Large 10 units}\\
+    Region 1
+};
+
+\node[supplier,fill=myorange!10,
+right=1.2cm of A] (B) {
+    \textbf{Supplier B}\\[2mm]
+    {\Large 9 units}\\
+    Region 1
+};
+
+\node[supplier,fill=cgreen!10,
+right=1.2cm of B] (C) {
+    \textbf{Supplier C}\\[2mm]
+    {\Large 7 units}\\
+    Region 2
+};
+
+\draw[riskred,very thick,<->]
+(A)--node[above,font=\scriptsize]
+{High risk}(B);
+
+\draw[cgreen,dashed,thick,<->]
+(B)--node[above,font=\scriptsize]
+{Low risk}(C);
+
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{columns}[T]
+
+\begin{column}{0.47\textwidth}
+
+\textbf{Option 1: A + B}
+
+\begin{itemize}
+    \item Total supply: 19 units.
+    \item Both may fail during the same drought.
+\end{itemize}
+
+\end{column}
+
+\begin{column}{0.47\textwidth}
+
+\textbf{Option 2: A + C}
+
+\begin{itemize}
+    \item Total supply: 17 units.
+    \item More diversified drought risk.
+\end{itemize}
+
+\end{column}
+
+\end{columns}
+
+\begin{alertblock}{Our goal}
+Select suppliers that provide enough food
+without failing all at once.
+\end{alertblock}
+
+\end{frame}
+
+% =============================================
+% SLIDE 3: THE OPTIMIZATION PROBLEM
+% =============================================
+
+\begin{frame}{Why is this a difficult problem?}
+
+For each supplier, we make a binary decision:
+\[
+x_i=
+\begin{cases}
+1 & \text{selected},\\
+0 & \text{not selected}.
+\end{cases}
+\]
+
+Our objective is to find the best balance between
+\[
+\boxed{
+\text{Portfolio quality}
+=
+\text{Expected supply}
+-
+\text{Risk penalty}
+}
+\]
+
+\begin{center}
+
+\begin{tabular}{lccc}
+\toprule
+Portfolio & Supply & Risk penalty & Score\\
+\midrule
+A + B & 19 & 11 & 8\\
+\rowcolor{cgreen!10}
+A + C & 17 & 5 & 12\\
+B + C & 16 & 5 & 11\\
+\bottomrule
+\end{tabular}
+
+\end{center}
+
+\smallskip
+
+
+\begin{alertblock}{The real challenge}
+With 86 suppliers and crop-specific quotas,
+there are approximately $10^{15}$
+possible portfolios.
+\end{alertblock}
+
+
+\end{frame}
+
+% =============================================
+% SLIDE 4: CONTINUOUS RELAXATION
+% =============================================
+
+\begin{frame}{Step 1: Make the problem simpler}
+
+Instead of making an immediate yes-or-no decision,
+we temporarily allow fractional weights.
+
+\begin{columns}[c]
+
+\begin{column}{0.46\textwidth}
+
+\centering
+\textbf{Original binary problem}
+\[
+x_i\in\{0,1\}
+\]
+
+\begin{tikzpicture}[x=0.8cm,y=0.7cm]
+
+\foreach \name/\v/\y in {
+    A/1/2,
+    B/0/1,
+    C/1/0
+}{
+    \node[left] at (0,\y+0.2) {\name};
+
+    \fill[gray!15]
+    (0,\y) rectangle (4,\y+0.4);
+
+    \fill[qblue!75]
+    (0,\y) rectangle ({4*\v},\y+0.4);
+
+    \node[right] at (4,\y+0.2) {\v};
+}
+
+\end{tikzpicture}
+\[
+1+0+1=2.
+\]
+
+Only yes-or-no decisions.
+
+\end{column}
+
+\begin{column}{0.46\textwidth}
+
+\centering
+\textbf{Continuous relaxation}
+\[
+0\leq w_i\leq1
+\]
+
+\begin{tikzpicture}[x=0.8cm,y=0.7cm]
+
+\foreach \name/\v/\y in {
+    A/0.9/2,
+    B/0.3/1,
+    C/0.8/0
+}{
+    \node[left] at (0,\y+0.2) {\name};
+
+    \fill[gray!15]
+    (0,\y) rectangle (4,\y+0.4);
+
+    \fill[cgreen!75]
+    (0,\y) rectangle ({4*\v},\y+0.4);
+
+    \node[right] at (4,\y+0.2) {\v};
+}
+
+\end{tikzpicture}
+\[
+0.9+0.3+0.8=2.
+\]
+
+Fractional decisions are allowed.
+
+\end{column}
+
+\end{columns}
+
+\vspace{0.1cm}
+
+\begin{alertblock}{Why do this?}
+The continuous problem is mathematically
+easier to solve and helps identify promising
+suppliers.
+\end{alertblock}
+The fractional weights are intermediate decisions,
+not the final contracts.
+
+\end{frame}
+
+% =============================================
+% SLIDE 5: ADMM
+% =============================================
+
+\begin{frame}{Step 2: Divide the problem with ADMM}
+
+We need to satisfy two different conditions:
+
+\begin{center}
+\begin{tikzpicture}
+
+\node[quantum,minimum width=5cm,
+minimum height=1.5cm] (W) {
+    \textbf{Task 1: Optimize the portfolio}\\
+    Balance supply and risk\\
+    Select the equivalent of two suppliers
+};
+
+\node[classical,minimum width=5cm,
+minimum height=1.5cm,
+right=0.8cm of W] (U) {
+    \textbf{Task 2: Correct the weights}\\
+    Ensure that every weight\\
+    is between zero and one
+};
+
+\end{tikzpicture}
+\end{center}
+
+\vspace{-0.2cm}
+
+\textbf{Example of one ADMM iteration:}
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.65cm]
+
+\node[quantum,minimum width=3.4cm] (first) {
+    Optimize\\[1mm]
+    $(0.71,\;0.21,\;1.07)$
+};
+
+\node[classical,minimum width=3.4cm,
+right=of first] (second) {
+    Correct the bounds\\[1mm]
+    $(0.71,\;0.21,\;1.00)$
+};
+
+\node[classical,minimum width=3.1cm,
+right=of second] (third) {
+    Record the error\\[1mm]
+    Update multipliers
+};
+
+\draw[arrow] (first)--(second);
+\draw[arrow] (second)--(third);
+
+\draw[arrow]
+(third.south)
+-- ++(0,-0.6)
+-| node[pos=0.25,below,font=\scriptsize]
+{Repeat until both conditions agree}
+(first.south);
+
+\end{tikzpicture}
+\end{center}
+\vspace{-0.15cm}
+\begin{alertblock}{The ADMM idea}
+Solve simpler problems separately and
+coordinate their solutions iteratively.
+\end{alertblock}
+{\scriptsize
+ADMM: Alternating Direction Method of Multipliers.
+Displayed values are rounded.}
+
+\end{frame}
+
+
+
+\begin{frame}{Step 3: Where does quantum computing enter?}
+
+The optimization step of ADMM becomes a linear system:
+
+\vspace{-0.15cm}
+\[
+\underbrace{M}_{\text{Problem matrix}}
+\underbrace{\bm{z}}_{\text{Solution}}
+=
+\underbrace{\bm{b}}_{\text{Input vector}}.
+\]
+
+\vspace{-0.2cm}
+
+\begin{columns}[T,onlytextwidth]
+
+% LEFT COLUMN
+\begin{column}{0.48\textwidth}
+
+\small
+
+\textbf{Problem matrix}
+
+\vspace{-0.15cm}
+
+\[
+M=
+\begin{pmatrix}
+\lambda\Sigma+\rho I & C^T\\
+C & 0
+\end{pmatrix}.
+\]
+
+Contains information about drought risk,
+crop constraints and the ADMM penalty.
+
+\vspace{0.1cm}
+
+\textbf{Input vector}
+
+\vspace{-0.15cm}
+
+\[
+\bm{b}^{(k)}=
+\begin{pmatrix}
+\bm{\mu}+\rho(\bm{u}^{(k)}-\bm{y}^{(k)})\\
+\bm{q}
+\end{pmatrix}.
+\]
+
+Contains expected supply, supplier quotas
+and corrections from previous iterations.
+
+\textcolor{myorange}{\textbf{Updated at each iteration.}}
+
+\end{column}
+
+% RIGHT COLUMN
+\begin{column}{0.49\textwidth}
+
+\centering
+\small
+
+\textbf{Quantum approach}
+
+\vspace{0.2cm}
+
+\begin{tikzpicture}[
+    node distance=0.25cm,
+    font=\small
+]
+
+\node[quantum,
+    minimum width=4.8cm,
+    minimum height=0.75cm,
+    inner sep=3pt] (input) {
+    Encode the input vector\\
+    $\bm{b}\longrightarrow |b\rangle$
+};
+
+\node[quantum,
+    minimum width=4.8cm,
+    minimum height=0.75cm,
+    inner sep=3pt,
+    below=of input] (inverse) {
+    Quantum matrix inversion\\
+    \textbf{QSVT + LCU}
+};
+
+\node[quantum,
+    minimum width=4.8cm,
+    minimum height=0.75cm,
+    inner sep=3pt,
+    below=of inverse] (output) {
+    Obtain the solution state\\
+    $|z\rangle\propto M^{-1}|b\rangle$
+};
+
+\draw[arrow] (input)--(inverse);
+\draw[arrow] (inverse)--(output);
+
+\end{tikzpicture}
+
+\vspace{0.15cm}
+
+The solution encodes the new supplier
+weights and quota multipliers.
+
+\end{column}
+
+\end{columns}
+
+\vspace{0.1cm}
+
+
+\end{frame}
+
+
+
+% =============================================
+% SLIDE 7: COMPLETE ALGORITHM
+% =============================================
+
+\begin{frame}{Step 4: Recover the final decision}
+
+\begin{columns}[c]
+
+\begin{column}{0.49\textwidth}
+
+\centering
+\textbf{Final continuous weights}
+
+\begin{tikzpicture}[x=0.8cm,y=0.8cm]
+
+\foreach \name/\v/\y in {
+    A/0.95/2,
+    B/0.15/1,
+    C/0.90/0
+}{
+    \node[left] at (0,\y+0.2) {\name};
+
+    \fill[gray!15]
+    (0,\y) rectangle (4,\y+0.4);
+
+    \fill[qblue!70]
+    (0,\y) rectangle ({4*\v},\y+0.4);
+
+    \node[right] at (4,\y+0.2) {\v};
+}
+
+\end{tikzpicture}
+
+\vspace{0.3cm}
+
+Select the two largest weights.
+
+\[
+\begin{pmatrix}
+0.95\\0.15\\0.90
+\end{pmatrix}
+\quad\longrightarrow\quad
+\begin{pmatrix}
+1\\0\\1
+\end{pmatrix}.
+\]
+
+\textcolor{cgreen}{
+    \textbf{Final portfolio: A + C}
+}
+
+\end{column}
+
+\begin{column}{0.49\textwidth}
+
+\centering
+\textbf{Complete hybrid algorithm}
+
+\begin{tikzpicture}[
+    node distance=0.3cm,
+    every node/.style={font=\small}
+]
+
+\node[classical,minimum width=4.5cm]
+(data) {Prepare historical data};
+
+\node[classical,minimum width=4.5cm,
+below=of data]
+(relax) {Continuous relaxation};
+
+\node[quantum,minimum width=4.5cm,
+below=of relax]
+(qsvt) {Quantum matrix inversion};
+
+\node[classical,minimum width=4.5cm,
+below=of qsvt]
+(update) {ADMM corrections};
+
+\node[classical,minimum width=4.5cm,
+below=of update]
+(final) {Rounding and local improvement};
+
+\draw[arrow] (data)--(relax);
+\draw[arrow] (relax)--(qsvt);
+\draw[arrow] (qsvt)--(update);
+\draw[arrow] (update)--(final);
+
+\draw[arrow]
+(update.east)
+-- ++(0.35,0)
+|- (qsvt.east);
+
+\end{tikzpicture}
+
+\vspace{0.2cm}
+
+{\color{cgreen}$\blacksquare$} Classical
+\qquad
+{\color{qblue}$\blacksquare$} Quantum
+
+\end{column}
+
+\end{columns}
+
+\vspace{0.3cm}
+
+We also test supplier exchanges to improve
+the final portfolio while preserving the quotas.
+
+\end{frame}
+
+% =============================================
+% SLIDE 8: SCALABILITY
+% =============================================
+
+\begin{frame}{From three suppliers to the real problem}
+
+\begin{columns}[c]
+
+\begin{column}{0.49\textwidth}
+
+\textbf{Size of the problem}
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Dataset & Suppliers & Portfolios\\
+\midrule
+Small & 12 & 96\\
+Medium & 26 & 59,400\\
+Full & 86 & $\sim10^{15}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.4cm}
+
+Instead of directly encoding all the binary
+decisions, we encode continuous vectors
+in quantum amplitudes.
+\[
+128\text{ amplitudes}
+\longleftrightarrow
+7\text{ system qubits}.
+\]
+\end{column}
+
+\begin{column}{0.47\textwidth}
+
+\centering
+\textbf{Quantum circuit width}
+
+\vspace{0.3cm}
+
+\begin{tikzpicture}[x=0.018cm,y=0.48cm]
+
+\foreach \n/\q/\y in {
+    12/10/6,
+    26/11/4,
+    86/15/2,
+    232/16/0
+}{
+    \fill[gray!45]
+    (0,\y) rectangle (\n,\y+0.5);
+
+    \fill[qblue!75]
+    (0,\y-0.6) rectangle (\q,\y-0.1);
+
+    \node[right,font=\scriptsize]
+    at (\n,\y+0.25) {\n};
+
+    \node[right,font=\scriptsize]
+    at (\q,\y-0.35) {\q};
+}
+
+\end{tikzpicture}
+
+\vspace{0.3cm}
+
+{\color{gray}$\blacksquare$} Standard QAOA
+
+{\color{qblue}$\blacksquare$} Q-ADMM + QSVT
+
+\vspace{0.3cm}
+
+{\scriptsize
+Reported logical qubits,
+including ancillas.}
+
+\end{column}
+
+\end{columns}
+
+\begin{alertblock}
+{By combining classical optimization and quantum
+linear algebra, we obtain a qubit-efficient
+approach to sustainable supplier selection.}
+\end{alertblock}
+
+{\scriptsize
+Qubit efficiency does not establish quantum
+speedup. Circuit depth and measurement
+requirements remain important limitations.}
+
+\end{frame}
+
+\end{document}

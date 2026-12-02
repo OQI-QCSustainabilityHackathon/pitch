@@ -1,5 +1,5 @@
 # Fdb version 4
-["lualatex"] 1796219560.60652 "pitch.tex" "pitch.pdf" "pitch" 1796219565.09628 0
+["lualatex"] 1796221758.15789 "pitch.tex" "pitch.pdf" "pitch" 1796221762.71077 0
   "/System/Library/Fonts/Supplemental/Arial Bold.ttf" 1792665496 750984 142301adf4e0699237f9e11a77761d0d ""
   "/System/Library/Fonts/Supplemental/Arial Italic.ttf" 1792665496 553284 fc5a615cbac741096cb2f74d2551184e ""
   "/System/Library/Fonts/Supplemental/Arial.ttf" 1792665496 773236 07d53b5b4d43b671764d7075be494019 ""
@@ -21,7 +21,7 @@
   "/Users/nara/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/play-bold.luc" 1796129467.21449 163908 7ead86a2141a043d26746bf9bdd03639 ""
   "/Users/nara/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/play-regular.luc" 1796129467.16867 167784 684b91c38ef118d7be5f680d3b1776ff ""
   "/Users/nara/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/streams/aleoregularttf-1.luc" 1796144668.41077 111379 419e31b52782eaf25bc7a0c2a10564d8 ""
-  "/Users/nara/Library/texlive/2026/texmf-var/luatex-cache/generic/names/luaotfload-lookup-cache.luc" 1796129469.19123 16340 3fc294b69c22b4f2fdee8f7275942e44 ""
+  "/Users/nara/Library/texlive/2026/texmf-var/luatex-cache/generic/names/luaotfload-lookup-cache.luc" 1796221737.21891 16426 67f718789964614c5df7883a5306339e ""
   "/Users/nara/Library/texlive/2026/texmf-var/luatex-cache/generic/names/luaotfload-names.luc.gz" 1794924354.1646 430309 809a41b1e43e41af25318b61e9631e27 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman7-regular.otf" 1255129361 110792 5c4b6a3d7f194f073a529b5124a181af ""
   "/usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmromandemi10-regular.otf" 1255129361 111892 bcd3166022befea094c973b521411001 ""
@@ -62,6 +62,7 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb" 1248133631 32442 c975af247b6702f7ca0c299af3616b80 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb" 1248133631 30457 bc0868ebece724ed7c3d37e3d9bff7bd ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb" 1248133631 30273 87a352d78b6810ae5cfdc68d2fb827b2 ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msam7.pfb" 1248133631 33366 60462f3d16c3d0f024f1f856e64b09cd ""
   "/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii" 1461363279 71627 94eb9990bed73c364d7f53f960cc8c5b ""
   "/usr/local/texlive/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty" 1576625341 40635 c40361e206be584d448876bba8a64a3b ""
   "/usr/local/texlive/2026/texmf-dist/tex/generic/bitset/bitset.sty" 1576016050 33961 6b5c75130e435b2bfdb9f480a09a39f9 ""
@@ -310,6 +311,8 @@
   "figures/problem/risk_correlation_a_full.pdf" 1796213119.4208 40366 e45688ccf7160d97831bd6b7a99981ef ""
   "figures/problem/risk_correlation_b_medium.pdf" 1796213119.56025 23190 17738d49a6f2bd28dcdb3564474c2100 ""
   "figures/problem/risk_correlation_c_small.pdf" 1796213119.75072 23651 5e85f084ada9be591fe8f1fecb35b05c ""
+  "figures/problem/risk_own_map.pdf" 1796221687.25892 135373 77e01628672b69c166b1fa35a28748a1 ""
+  "figures/problem/risk_shared_map.pdf" 1796221687.71786 119795 bcde1e438e96540e1fd56f0e875b65b9 ""
   "figures/qrcode/qrcode.png" 1796219504.103 16869 8c703078354d6f6173c1daca05e9f9b0 ""
   "figures/team/abel_alejos.png" 1796218069.20682 1849682 8fc4a58bc76ca667c84037eb2189ff3b ""
   "figures/team/andre_obregon.png" 1796218659.17904 2829870 63dd074a72b2d9cfb2ea9e63418aa02b ""
@@ -321,10 +324,10 @@
   "figures/team/ronaldo_navarro.png" 1796218718.17241 4804556 f66fe3a5d9c9f5f496f331a895f7c39a ""
   "fonts/Aleo-Regular.ttf" 1796128800.72703 71432 c3a10fe7ad500868ee7b02fe0bda3ada ""
   "fonts/Play-Bold.ttf" 1796128781.03251 210704 f0dbb3f25a7752b46879574ab656c2c6 ""
-  "pitch.aux" 1796219564.75335 3632 0c7319262b107152078614ff375df641 "lualatex"
-  "pitch.nav" 1796219564.75421 1574 f5abf7444d939a8c2cd188b6df8c9c87 "lualatex"
-  "pitch.out" 1796219561.64212 0 d41d8cd98f00b204e9800998ecf8427e "lualatex"
-  "pitch.tex" 1796219555.37194 26989 9ab7e50e449114cbca606a4bcc8ecdbc ""
+  "pitch.aux" 1796221762.39729 3843 b0b16c92e65d53c2dbc3019f8424312b "lualatex"
+  "pitch.nav" 1796221762.39811 1667 223530e0d280496bcaab89de82b2e7ab "lualatex"
+  "pitch.out" 1796221759.24122 0 d41d8cd98f00b204e9800998ecf8427e "lualatex"
+  "pitch.tex" 1796221757.94042 28536 bb21a2158e8372b931a43ecbbc1138f9 ""
   "team.json" 1796218751.59451 1837 91e1b1a290cb7474656c9ee71c4bd02e ""
   "team.lua" 1796142716.03736 2810 5b9d9c4f67ccfc7624be0207c6ad9eb7 ""
   (generated)
